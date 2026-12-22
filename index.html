@@ -30,11 +30,20 @@ header{margin-bottom:3px}#life,.item{display:flex;align-items:center;gap:10px;ju
 #modal:has(.accountBox){width:min(530px,96vw)}
 @media(max-width:980px){.meter{display:none}header{gap:6px}#account{font-size:13px;padding:7px}}
 @media(max-width:730px){header{height:auto;flex-wrap:wrap;justify-content:space-between}#logo{width:34%;max-width:145px}#account{margin-left:auto}.push{margin-left:0}header:after{content:'';width:100%;order:1;height:0}#closet,#journal,#sound{order:2;flex:auto;padding:4px}#sound{flex:0 0 45px}#account{padding:5px;font-size:12px}#xp{font-size:11px}}
+
+main{width:min(1120px,96%,117vh)}#city{background-size:100% 100%;background-repeat:no-repeat;image-rendering:auto}
+#nav{display:flex;gap:6px;align-items:center;margin:0 0 12px}#nav button{padding:6px 16px;border:0;color:#b6bbd7;background:transparent;box-shadow:none}#nav .here{background:#353e5b;color:white}#nav #where{color:var(--gold);background:#22243e}#nextCity{margin-left:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,1.25vw,16px);border:2px solid #ffe19a;background:#14162aee;color:#fff2c8;border-radius:5px;padding:5px 11px;white-space:nowrap;box-shadow:0 3px #231829}
+.pin:after{content:"";position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#ffe19a}.pin:active{transform:translate(-50%,-48%)}.pin:hover{background:#5e3857}
+#life{margin-bottom:8px}#stats{gap:10px}.track{width:76px}.job{display:flex;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:9px;text-align:left}.job small{color:var(--accent)}textarea{width:100%;font:15px/1.55 Menlo,monospace;color:#aeffdc;background:#080d1b;padding:14px;border:1px solid #627195;min-height:145px;resize:vertical;margin:12px auto;tab-size:4}.data{max-height:154px}pre{white-space:pre-wrap}#talk{min-height:96px}#face{width:68px}
+@media(max-width:780px){#nav button{font-size:12px;padding:5px 6px}#nextCity{display:none}.pin{padding:2px 4px;font-size:10px;border-width:1px}#stats{gap:8px}.track{width:20vw}#stats>div{font-size:12px}#life{margin-bottom:12px}#talk{padding:10px}.job small{font-size:11px}.job{padding:9px}#face{width:54px}#nav{justify-content:space-around}}
 </style>
-<main><header><canvas id="logo" width="130" height="20" aria-label="Risk Quest"></canvas><div class="push xp mono"><span id="xp"></span><div class="meter"><i id="bar"></i></div></div><button id="account" onclick="account()">เข้าสู่ระบบ</button><button id="closet" onclick="wardrobe()">แต่งตัว</button><button id="journal" onclick="book()">▤ สมุดภารกิจ</button><button id="sound" aria-label="เปิดเสียง" onclick="toggleAudio()"></button></header>
-<nav id="life"><button aria-label="เวลาและวิธีเล่น" id="time" onclick="guide()"></button><button id="money" onclick="bank()"></button><div id="stats"></div><button onclick="home()">⌂ บ้าน / ร้าน</button><button onclick="guide()">?</button></nav><section id="world"><canvas id="city" width="480" height="216" aria-label="ออฟฟิศ มีโต๊ะ Credit Risk ทางซ้ายและ Quant ทางขวา"></canvas><button class="station" aria-label="Credit Risk" onclick="visit(0)"><canvas width="79" height="8"></canvas></button><button class="station" id="quant" aria-label="Quant" onclick="visit(1)"><canvas width="50" height="8"></canvas></button></section>
+<main><header><canvas id="logo" width="130" height="20" aria-label="Risk Quest"></canvas><div class="push xp mono"><span id="xp"></span><div class="meter"><i id="bar"></i></div></div><button id="account" onclick="account()">เข้าสู่ระบบ</button><button id="closet" onclick="go('house',()=>wardrobe())">แต่งตัว</button><button id="journal" onclick="book()">▤ สมุดภารกิจ</button><button id="sound" aria-label="เปิดเสียง" onclick="toggleAudio()"></button></header>
+<nav id="life"><button aria-label="เวลาและวิธีเล่น" id="time" onclick="guide()"></button><button id="money" onclick="bank()"></button><div id="stats"></div><button onclick="guide()">?</button></nav>
+<nav id="nav"><button id="where" onclick="cities()"></button><button data-place="house" onclick="go(&quot;house&quot;)">⌂ บ้าน</button><button data-place="town" onclick="go('town')">ย่านร้านค้า</button><button data-place="office" onclick="go('office')">ออฟฟิศ</button><small id="nextCity"></small></nav>
+<section id="world"><canvas id="city" width="480" height="240" aria-label="แผนที่เดินสำรวจ"></canvas><div id="pins"></div></section>
 <section id="talk" class="panel"><canvas id="face" width="26" height="26"></canvas><div id="line"><strong>พี่มิน</strong><small>MENTOR</small><div id="speech"></div></div><button class="gold" id="action"></button></section>
-<footer><span id="keys"><kbd>← ↑ ↓ →</kbd> เดิน &nbsp; <kbd>Space</kbd> คุยกับทีม &nbsp; หรือคลิกป้ายเพื่อเริ่มงาน</span><div hidden id="shortcuts"><button onclick="visit(0)">Credit Risk</button><button onclick="visit(1)">Quant</button></div><small id="save"></small></footer></main>
+<footer><span id="keys"><kbd>← ↑ ↓ →</kbd> เดิน &nbsp; <kbd>Space</kbd> คุยกับทีม &nbsp; หรือคลิกป้ายเพื่อเริ่มงาน</span><small id="save"></small></footer></main>
 <dialog class="panel" id="modal"><div class="between"><b class="accent" id="title"></b><button onclick="closePanel()" aria-label="กลับออฟฟิศ">✕</button></div><div id="content"></div></dialog>
 <script>
 const $=id=>document.getElementById(id),ctx=id=>$(id).getContext('2d'),c=ctx('city'),d=document.createElement('canvas');d.width=480;d.height=216;let g=d.getContext('2d')
@@ -44,35 +53,10 @@ function box(x,y,w,h,col){r(x,y,w,h,ink);r(x+1,y+1,w-2,h-2,col)}
 const font={R:'1e11111e141211',I:'1f04040404041f',S:'0f10100e01011e',K:'11121418141211',Q:'0e11111115120d',U:'1111111111110e',E:'1f10101e10101f',T:'1f040404040404',C:'0f10101010100f',D:'1e11111111111e',A:'0e11111f111111',N:'11191915131311',Y:'11110a04040404',O:'0e11111111110e',P:'1e11111e101010',L:'1010101010101f'}
 function pixel(s,x,y,color,z=1){for(let a of s){if(font[a])font[a].match(/../g).forEach((v,i)=>{for(let j=0;j<5;j++)if(parseInt(v,16)&16>>j)r(x+j*z,y+i*z,z,z,color)});x+=6*z}}
 function signage(){g=ctx('logo');for(let i=0;i<3;i++){r(1+6*i,12-4*i,5,6+4*i,[purple,mint,gold][i])}pixel('RISK',24,4,'#5a5881',2);pixel('RISK',24,2,'#fff6e4',2);pixel('QUEST',72,4,'#a85a42',2);pixel('QUEST',72,2,gold,2)
-document.querySelectorAll('.station canvas').forEach((e,i)=>{g=e.getContext('2d');pixel(i?'QUANT':'CREDIT RISK',i?15:13,0,i?purple:mint);for(let j=0;j<3;j++)r(1+j*3,5-j*2,2,2+j*2,i?purple:mint);if(i){r(10,0,1,7,purple);r(47,0,2,7,purple)}else{r(75,0,2,7,mint)}});g=d.getContext('2d')}
+g=d.getContext("2d")}
 signage()
 let seed=132;function rand(n){seed=(seed*16807)%2147483647;return Math.floor(seed/2147483647*n)}
 function plant(x,y){box(x-7,y-12,14,12,'#935374');r(x-5,y-9,4,7,'#e78e78');box(x-9,y-14,18,4,'#ffbb8c');for(let j=0;j<11;j++){let a=x+rand(16)-8,b=y-17-rand(17);r(a,b,2,y-b-14,'#26726a');r(a-2,b,6,7,'#155261');r(a-1,b-2,4,7,j%2?'#39b68d':'#21877d');r(a,b-2,2,4,'#7ae7a1')}}
-function monitor(x,y,a,t){box(x-7,y-3,15,4,'#636890');box(x-3,y-9,7,8,'#777ca1');box(x-17,y-29,35,24,'#44496a');r(x-15,y-27,31,19,'#101830');r(x-13,y-25,10,1,a);r(x+11,y-7,2,1,mint)
-for(let i=0;i<7;i++){let h=[4,6,5,8,6,10,12][i];if(t){r(x-13+4*i,y-10-h,3,h,i%3===1?'#fb7791':a)}else{r(x-13,y-22+i*2,rand(10)+3,1,i%3?a:white);r(x+3,y-22+i*2,rand(9)+2,1,'#7687ae')}}}
-function desk(x,a){r(x-67,142,134,5,'#171930');for(let v of [-59,38]){box(x+v,119,22,24,'#3f425f');for(let i=0;i<2;i++){box(x+v+1,121+i*10,20,10,'#545879');r(x+v+8,124+i*10,6,1,ink)}}
-box(x-64,108,128,15,'#b77063');r(x-62,109,124,8,'#f0ae80');r(x-62,117,124,2,'#ffcd95');r(x-60,123,120,2,ink);r(x-37,125,74,3,a)
-monitor(x-19,110,a,false);monitor(x+19,110,a,true);box(x-13,112,26,5,'#636489');for(let j=0;j<7;j++)r(x-11+j*3,113,2,2,'#bbbdd3')
-box(x+45,102,8,10,white);r(x+53,104,3,5,ink);r(x+46,102,6,2,'#894052');for(let i=0;i<3;i++)box(x-57+i,109-i*3,14,4,i%2?a:white)}
-function room(){
-for(let i=0;i<12;i++)r(0,i*9,480,9,['#423e87','#59499e','#7453ad','#955eb6','#b865ae','#d972a1','#ef8696','#ffa289','#ffbf8c','#ffda90','#ffcb89','#ffaf80'][i])
-for(let i=0;i<66;i++)r(rand(480),rand(44),1,1,white)
-for(let i=0;i<22;i++){let x=rand(480),y=24+rand(50);for(let j=0;j<4;j++)r(x+rand(17),y+rand(6),rand(36)+5,2,'#ffb09977')}
-for(let y=-19;y<=19;y++){let w=Math.floor(Math.sqrt(370-y*y));if(y<6||y%4)r(240-w,57+y,2*w,1,'#ffebaa')}
-for(let j=0;j<3;j++)for(let x=0;x<480;){let w=10+rand(17),y=53+j*12+rand(28)+(Math.abs(x-240)<46?17:0),a=['#a06099','#684e8a','#383968'][j];r(x,y,w,63,a);if(rand(2)){r(x+4,y-5,6,6,a);r(x+7,y-14,1,10,a);r(x+7,y-15,1,1,gold)}for(let k=x+3;k<x+w-2;k+=5)for(let l=y+3;l<111;l+=6)if(rand(3))r(k,l,2,3,rand(2)?'#ffbc9588':'#aaaaff66');x+=w+2}
-for(let i=0;i<=8;i++){if(i===4)continue;let x=i*60;r(x-3,0,6,112,ink);r(x-2,0,2,112,'#42466d')}r(237,0,6,100,'#ffffff00')
-for(let y of [0,98,107]){r(0,y,480,7,ink);r(0,y,480,2,'#514870')}
-r(0,114,480,102,'#383654')
-for(let y=114;y<216;y+=12)for(let x=-rand(60);x<480;x+=64){r(x,y,63,11,['#534968','#4a4464','#494260'][rand(3)]);r(x+3,y+2,rand(48),1,'#605271');r(x+20,y+8,rand(40),1,'#403c5d')}
-for(let x of [110,370]){let a=x===110?mint:purple
-box(x-77,137,154,52,x===110?'#205369':'#53447e');for(let i of [0,1]){r(x-73,141+43*i,146,1,a);r(x-73+i*145,141,1,44,a)}for(let i=0;i<9;i++)r(x-66+i*16,180,6,1,'#ffffff33')
-for(let i of [-36,36])r(x+i,0,2,18,ink);box(x-47,16,94,7,'#555979');r(x-44,21,88,3,white);r(x-44,24,88,2,'#ffdb9b66')
-desk(x,a)}
-for(let x of [19,461]){box(x-17,71,34,68,'#6b4860');for(let y of [76,95,114]){box(x-14,y,28,18,'#282742');for(let i=0;i<5;i++){let h=9+rand(6);r(x-12+i*5,y+16-h,4,h,[mint,'#aa6793','#ef876e','#8484bc',gold][rand(5)]);r(x-12+i*5,y+13,4,1,white)}}plant(x,72)}
-plant(201,138);plant(279,138)
-for(let x of [0,414]){box(x,198,66,29,'#9e5e58');r(x+1,199,64,9,'#efaa76');monitor(x+32,212,'#7895bc',true);plant(x?x+56:9,209)}
-}
-room()
 function actor(x,y,t,walk=0){
 let [hair,light,shirt]=[['#693452','#ac5360',gold],['#193652','#356074',mint],['#573761','#ab69ab',purple],['#2a2442','#53426d','#5989ee']][t]
 r(x-10,y-2,20,3,'#15132999')
@@ -93,28 +77,13 @@ function toggleAudio(init){if(!init){ac??=new AudioContext();sound=!sound;tone()
 $('sound').setAttribute('aria-label',sound?'ปิดเสียง':'เปิดเสียง')
 $('sound').innerHTML='<svg width="23" height="22" viewBox="0 0 24 24"><path fill="white" d="M2 9H6L12 3V21L6 15H2Z"/><path fill="none" stroke="white" stroke-width="2" d="'+(sound?'M15 8Q19 12 15 16M18 4Q26 12 18 20':'M15 9L22 16M22 9L15 16')+'"/></svg>'}
 toggleAudio(true)
-function progress(){let n=done.length;$('xp').textContent='★ '+100*n+' XP';$('bar').style.width=n/6*100+'%';$('save').textContent=n+'/6 ภารกิจ • '+(saved?'บันทึกในเครื่อง':'เล่นชั่วคราว');zone=-2;hud();persist()}
+function progress(){let n=done.length;$('xp').textContent='★ '+100*n+' XP';$('bar').style.width=n/6*100+'%';$('save').textContent=n+'/24 ภารกิจ • '+(saved?'บันทึกในเครื่อง':'เล่นชั่วคราว');zone=-2;hud();persist()}
 function next(t){return [0,1,2].map(i=>i+t*3).find(i=>!done.includes(i))??-1}
-function speak(z){zone=z;let id=z<0?-1:next(z)
-$('speech').textContent=z<0?(done.length===6?'เก็บครบสองสายแล้ว! เปิดสมุดแล้วเลือกโจทย์ไปทำโปรเจกต์แรกของคุณได้เลย':done.length?'กลับไปทำงานกับทีมเดิม หรือลองอีกสายเพื่อดูว่าชอบแก้โจทย์แบบไหน':'ยินดีต้อนรับวันแรก! อยากลองดูว่าใครผ่อนไหว หรือทดสอบกลยุทธ์ลงทุน? เลือกโต๊ะที่อยากลองได้เลย'):(id<0?'จบงานทีม '+teams[z]+' แล้ว ลองทบทวนหรือเลือกโจทย์ต่อยอดได้ในสมุด':jobs[id].name+' • '+jobs[id].brief)
-$('action').textContent=z<0?(done.length?'เปิดสมุดภารกิจ ▶':'เลือกสายงาน ▶'):id<0?'ดูโจทย์ต่อ ▶':'เริ่มภารกิจ ▶'
-$('action').onclick=id<0?book:()=>start(id)}
-function visit(t){target={x:t?370:110,y:177,t};tone(350)}
-$('city').onclick=e=>{let b=e.target.getBoundingClientRect(),a=(e.clientX-b.left)*480/b.width,h=(e.clientY-b.top)*216/b.height;if(h<164&&Math.abs(a-240)>52)visit(+(a>240));else if(h<160)book();else target={x:Math.round(a),y:Math.round(h)}}
 onkeydown=e=>{if(modal.open)return;let k=e.key.toLowerCase();if((k===' '||k==='enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)$('action').click()}else if(['arrowup','arrowdown','arrowright','arrowleft','a','d','s','w'].includes(k)){e.preventDefault();keys.add(k);target=null;document.activeElement.blur()}}
 onkeyup=e=>keys.delete(e.key.toLowerCase());onblur=()=>keys.clear()
-let last=0
-function frame(time){requestAnimationFrame(frame);if(time-last<24||modal.open)return;last=time
-let held=(a,b)=>+(keys.has(a)||keys.has(b)),step=v=>Math.max(-5,Math.min(5,v)),dx=target?step(target.x-x):3*(held('d','arrowright')-held('a','arrowleft')),dy=target?step(target.y-y):3*(held('s','arrowdown')-held('w','arrowup'))
-x=Math.min(464,Math.max(16,x+dx));y=Math.max(164,Math.min(207,y+dy));if(target&&(!dx&&!dy||target.x<16||target.x>464||target.y>207)){let t=target.t;target=null;if(t!=null){let id=next(t);id<0?book():start(id)}}
-let z=Math.abs(x-240)<60?-1:+(x>240);if(zone!==z)speak(z)
-c.drawImage(d,0,0);let bob=Math.round(Math.sin(time/265)*2)
-actor(240,129,0);for(let t of [0,1]){let a=t?370:110;actor(a,149,1+t);box(a-6,99+bob,13,16,gold);if(next(t)>=0){r(a-1,102+bob,3,6,ink);r(a-1,110+bob,3,2,ink)}else pixel('O',a-2,103+bob,ink)}
-doll(x,y,L.style,dx||dy?Math.round(Math.sin(time/70)*2):0)
-pixel('YOU',x-8,y-55+bob,gold);for(let i=0;i<4;i++)r(x-4+i,y-46+i+bob,9-i*2,1,gold)}
-function panel(label,html,t=0){target=null;keys.clear();tone();modal.style.setProperty('--accent',t?purple:mint);$('title').textContent=label;$('content').innerHTML=html;if(!modal.open)modal.showModal();hud();modal.scrollTop=0}
+function panel(label,html,t=0){stopLab();target=null;keys.clear();tone();modal.style.setProperty('--accent',t?purple:mint);$('title').textContent=label;$('content').innerHTML=html;if(!modal.open)modal.showModal();hud();modal.scrollTop=0}
 function closePanel(){modal.close();document.activeElement.blur()}
-modal.onclose=()=>{document.activeElement.blur();zone=-2}
+modal.onclose=()=>{stopLab();document.activeElement.blur();zone=-2}
 const jobs=[
 {name:'ร้านขนมผ่อนไหวไหม?',brief:'เช็กภาระหนี้ต่อรายได้',story:'คุณฝนอยากซื้อเตาอบใหม่ ทีมกำหนดให้ค่างวดรวมต่อเดือนไม่เกิน 40% ของรายได้ก่อนหักภาษี ลองเช็กคำขอนี้ในชีต',head:['รายได้/เดือน','หนี้เดิม/เดือน','งวดใหม่/เดือน','DTI'],rows:[[30000,7000,3500]],formula:'=(B2+C2)/A2',pct:true,tip:'DTI คือสัดส่วนรายได้ที่ใช้จ่ายหนี้ บวกค่างวดเดิมกับงวดใหม่ในวงเล็บ แล้วหารด้วยรายได้ ใช้ / เพื่อหาร ช่องผลลัพธ์จะแสดงเป็น % ให้เอง',question:'ตามเกณฑ์สมมตินี้ ควรส่งคำขอไปขั้นไหน?',choices:['พักคำขอเพราะหนี้เกินเกณฑ์','ส่งต่อให้ทีมตรวจรายได้'],right:1,why:'ค่างวด 10,500 บาท คิดเป็น 35% เหลือช่องว่างอีก 1,500 บาทก่อนถึงเพดาน 12,000 บาท ผ่านการคัดกรองเบื้องต้น ยังต้องตรวจรายได้และค่าใช้จ่ายจริง',extra:'ลองหาค่างวดใหม่สูงสุด ถ้ารายได้ลดลง 15%'},
 {name:'เงินที่อาจเสียไป',brief:'คำนวณ Expected Loss',story:'ถ้าลูกหนี้ผิดนัด ธนาคารอาจได้เงินคืนบางส่วน ลองประเมินความเสียหายเฉลี่ยในหนึ่งปีของสินเชื่อหนึ่งบัญชี',head:['ยอดเมื่อผิดนัด EAD','โอกาสผิดนัด PD','สัดส่วนที่เสีย LGD','EL บาท'],rows:[[100000,.04,.5]],formula:'=A2*B2*C2',tip:'สมมติให้ยอดหนี้และสัดส่วนที่เสียคงที่ คูณยอดหนี้ด้วยโอกาสผิดนัดในหนึ่งปีและสัดส่วนที่เรียกคืนไม่ได้ ใช้ * เพื่อคูณ เช่น =A2*B2',question:'ถ้ามี 100 บัญชีแบบนี้ ความเสียหายที่คาดไว้รวมเท่าไร?',choices:['200,000 บาท','เสียเต็มยอดทุกบัญชี','2,000 บาท'],right:0,why:'เฉลี่ยบัญชีละ 2,000 บาท คูณ 100 ได้ 200,000 บาท ผลจริงอาจสูงหรือต่ำกว่านี้ เพราะเราไม่รู้ว่าจะผิดนัดกี่ราย',extra:'เปลี่ยน LGD เป็น 30% แล้วคำนวณว่าพอร์ต 100 บัญชีลดความเสียหายที่คาดไว้ได้กี่บาท'},
@@ -142,22 +111,21 @@ function product(){let a=atom(),op;while(op=take(/^[*/]/)){let b=atom();a=op==='
 function sum(){let a=product(),op;while(op=take(/^[+-]/))a+=product()*(op==='+'?1:-1);return a}
 let v=sum();if(i!==s.length)fail();if(!Number.isFinite(v))fail('คำนวณไม่ได้ ตรวจตัวหารและจำนวนข้อมูลอีกครั้ง');return v}
 let id,j
-function book(){panel('QUEST LOG  /  '+done.length+' OF 6',`<h2>วันนี้อยากลองงานทีมไหน?</h2><p class="muted">วันที่ ${L.day} • เหลือ ${Math.ceil((7200-L.sec)/60)} นาที • ยอดเงิน ${cash(L.cash)} • งานที่ผ่านแล้วเล่นซ้ำได้</p><div class="grid">${teams.map((name,t)=>`<div class="card"><h3 style="color:${t?purple:mint}">${name} Analyst</h3><p>${t?'สร้างแบบจำลองจากข้อมูล ลองวัดความเสี่ยงและทดสอบกลยุทธ์ลงทุน':'วิเคราะห์ความสามารถในการชำระหนี้และประเมินความเสียหายของพอร์ต'}</p>${jobs.map((q,k)=>Math.floor(k/3)===t?`<p><button class="wide" onclick="start(${k})">${done.includes(k)?'✓':k%3+1+'.'} ${q.name}<br><small>${cash(quote(k).pay)} · ${quote(k).m} นาที · +${quote(k).xp} XP</small></button></p>`:'').join('')}<small>${next(t)<0?'★ จบสายงานแล้ว':'แนะนำให้เริ่มเรียงจากข้อ 1'}</small></div>`).join('')}</div>
-<h3>ห้องฝึกต่อยอด</h3><p class="muted">ลองใช้ Excel หรือ Google Sheets กับไฟล์ CSV ของแต่ละโจทย์ เขียนสรุป 3 บรรทัดว่าเจออะไร ควรทำอย่างไร และยังไม่รู้อะไร</p>
+function practice(){panel('PRACTICE',`<h3>ห้องฝึกต่อยอด</h3><p class="muted">ลองใช้ Excel หรือ Google Sheets กับไฟล์ CSV ของแต่ละโจทย์ เขียนสรุป 3 บรรทัดว่าเจออะไร ควรทำอย่างไร และยังไม่รู้อะไร</p>
 ${jobs.map((q,k)=>`<details><summary>${q.brief}</summary><p>${q.extra}</p><button onclick="csv(${k})">↓ CSV</button> <button onclick="start(${k})">กลับไปทดลอง</button></details>`).join('')}
 <p class="muted">ข้อมูล เกณฑ์ และงบทั้งหมดเป็นตัวอย่างเพื่อการเรียนรู้ ตัวเลขใน CSV เก็บเปอร์เซ็นต์เป็นทศนิยม เช่น 0.04 คือ 4%</p><p class="muted">อ่านต่อจาก <a target="_blank" href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/">CFPB · DTI</a> / <a target="_blank" href="https://www.bis.org/basel_framework/chapter/CRE/35.htm">BIS · Expected Loss</a> / <a target="_blank" href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/backtesting-and-simulation">CFA Institute · Backtesting</a></p>`)}
 function csv(k,current){let q=current||variant(k),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[q.head.slice(0,-1),...q.rows].map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='RiskQuest-'+(k+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 function insert(s){let e=$('formula');e.setRangeText(s,e.selectionStart,e.selectionEnd,'end');e.focus();resetAnswer()}
 function resetAnswer(){$('decision').hidden=true;$('out').textContent='?';$('feedback').textContent='';$('status').textContent=''}
-function start(k){let reason=block(k);if(reason){home(reason);return}started=L.sec;id=k;j=variant(k);let offer=quote(k);let letter=i=>'ABCD'[i]
+function start(k){if(place!=='office')return go('office',()=>start(k));let reason=block(k);if(reason){home(reason);return}started=L.sec;id=k;j=variant(k);let offer=quote(k);let letter=i=>'ABCD'[i]
 panel(teams[+(id>=3)].toUpperCase()+'  /  0'+(id%3+1)+'  +'+offer.xp+' XP • '+cash(offer.pay),`<h2>${j.name}</h2><p class="muted">ขั้นต่ำ ${offer.m} นาที · เหนื่อย +${offer.f} · หมดไฟ +${offer.b} · ${L.last===id?'งานซ้ำติดกัน ค่าจ้างลดลง':'รับเงินเมื่อส่งถูก'} <span id="remaining"></span></p><p>${j.story}</p>
 ${j.slide?`<div class="card"><label>โอกาสผิดนัด (PD) <b id="pdLabel"></b><input id="pd" type="range" min="1" max="10" value="2" oninput="stress()"></label><label>สัดส่วนความเสียหายเมื่อผิดนัด (LGD) <b id="lgLabel"></b><input id="lg" type="range" min="10" max="100" step="5" value="40" oninput="stress()"></label><p class="code">EL = EAD × PD × LGD</p><div style="background:#353951;position:relative;height:20px"><div id="loss" style="height:100%;background:var(--mint)"></div><div style="position:absolute;left:25%;top:-4px;height:28px;border-left:3px solid var(--gold)"></div></div><small>เส้นเหลือง = งบ 250,000 บาท</small><h3 id="amount"></h3>ปรับทั้งสองค่าให้ตรงกับกรณีวิกฤตเพื่อส่งรายงาน</div>`:`
 <div class="between" style="position:static;padding:8px"><b>▦ SHEET_0${id+1}</b><button onclick="csv(id,j)">↓ CSV</button></div>
 <div class="scroll"><table><tr><th></th>${j.head.map((s,i)=>'<th>'+letter(i)+'</th>').join('')}</tr><tr><th>1</th>${j.head.map(s=>'<td>'+s+'</td>').join('')}</tr>${j.rows.map((row,a)=>'<tr><th>'+(a+2)+'</th>'+row.map((v,b)=>`<td style="cursor:pointer" onclick="insert('${letter(b)}${a+2}')">${id>=4||id===1&&b>0?pct(v):num(v)}</td>`).join('')+(a?' <td>—</td>':'<td id="out">?</td>')+'</tr>').join('')}</table></div>
 <p class="muted">คลิกตัวเลขเพื่อใส่ชื่อเซลล์ หรือพิมพ์สูตรเอง เช่น =A2+B2</p>
 <form class="row" onsubmit="run();return false"><b class="accent">${letter(j.head.length-1)}2 ƒx</b><input aria-label="สูตร" id="formula" maxlength="150" value="=" autocomplete="off" oninput="resetAnswer()"><button class="gold">คำนวณ ▶</button></form>
-<div id="status" role="status" class="result"></div><details ${id===0||id===3?'open':''}><summary>วิธีคิดและเครื่องมือ</summary>${j.tip}<br><button onclick="$('formula').value=j.formula;resetAnswer();$('formula').focus()">เติมสูตรตัวอย่าง</button></details>`}
-<section id="decision" hidden><h3>${j.question}</h3><div class="row wrap">${j.choices.map((s,i)=>`<button class="answer" onclick="answer(${i})">${s}</button>`).join('')}</div><div id="feedback" class="result" role="status"></div></section><button onclick="book()">‹ สมุดภารกิจ</button>`,id>=3);if(j.slide)stress()}
+<div id="status" role="status" class="result"></div><details ${id===0||id===3?'open':''}><summary>วิธีคิดและเครื่องมือ</summary>${j.tip}</details>`}
+<section id="decision" hidden><h3>${j.question}</h3><div class="row wrap">${j.choices.map((s,i)=>`<button class="answer" onclick="answer(${i})">${s}</button>`).join('')}</div><div id="feedback" class="result" role="status"></div></section><button onclick="askBoss()">ถามหัวหน้า +5 เครียด</button><div id="help"></div><button onclick="book()">‹ สมุดภารกิจ</button>`,id>=3);if(j.slide)stress()}
 function reveal(){$('decision').hidden=false;$('decision').scrollIntoView({block:'nearest'});tone(670)}
 function run(){resetAnswer();try{let s=$('formula').value,v=calc(s,j.rows),format=j.pct?pct:num;$('out').textContent=format(v)
 let ok=[j.rows,...[1,2].map(m=>j.rows.map((a,k)=>a.map((v,l)=>v+(l+k*m+1)*.013*m)))].every(rows=>Math.abs(calc(s,rows)-calc(j.formula,rows))<1e-8)
@@ -166,19 +134,344 @@ function stress(){let p=+$('pd').value,l=+$('lg').value,v=p*l*1000;$('pdLabel').
 function answer(i){if(i!==j.right){tone(170);$('feedback').textContent='ลองใหม่ได้ • '+['หาก DTI น้อยกว่าหรือเท่ากับ 40% ให้ส่งต่อ','ลองคูณ EL ต่อบัญชีด้วยจำนวนบัญชี','นำ EL ล่าสุดลบงบ 250,000 บาท','ใช้ราคาปลายงวดเป็นฐานใหม่ ทิศทางราคาเป็นขาลง','เทียบ SD ของ B กับ 1.15% ของ A','ใช้ค่าเฉลี่ยชุดทดสอบลบ 0.25 จุดเปอร์เซ็นต์'][id];$('feedback').scrollIntoView({block:'nearest'});return}
 if(L.sec>=7200){night();return}let reward=pay(id);let fresh=!done.includes(id);if(fresh){done.push(id);if(!active)try{localStorage.setItem(key,JSON.stringify(done))}catch{saved=false}progress()}else persist()
 let t=+(id>=3),n=next(t),other=next(1-t)
-panel('★  '+(fresh?'+100 XP':'REPLAY')+'   /   '+done.length+' OF 6',`<h2>${fresh&&done.length===6?'🏆 จบการฝึกทั้งสองสายแล้ว!':n<0?'★ ผ่านงานทีม '+teams[t]+' แล้ว!':'ส่งรายงานสำเร็จ!'}</h2><h3>${j.name}</h3><p class="code">${j.formula||'10,000,000 × '+pct(j.rows[1][1])+' × '+pct(j.rows[1][2])}</p><p>${j.why}</p><div class="card"><h3>โจทย์ต่อยอด • ลองทำเองใน Excel</h3><p>${j.extra}</p><button onclick="csv(id,j)">↓ ดาวน์โหลด CSV</button></div><div class="row wrap"><button onclick="closePanel()">กลับออฟฟิศ</button><button onclick="start(id)">ลองอีกครั้ง</button><button class="gold" onclick="${n>=0?'start('+n+')':other>=0?'start('+other+')':'book()'}">${n>=0?'ภารกิจถัดไป':other>=0?'ลองทีม '+teams[1-t]:'ดูโจทย์ทั้งหมด'} ▶</button></div>`,t);setTimeout(()=>tone(760),120);setTimeout(()=>tone(990),240)}
+panel('★  +'+cash(reward.pay)+'  +'+reward.xp+' XP'+'   /   '+done.length+' OF 24',`${offerCity()}<h2>${fresh&&done.length===24?'🏆 จบการฝึกทั้งสองสายแล้ว!':n<0?'★ ผ่านพื้นฐานทีม '+teams[t]+' แล้ว!':'ส่งรายงานสำเร็จ!'}</h2><h3>${j.name}</h3><p class="code">${j.formula||'10,000,000 × '+pct(j.rows[1][1])+' × '+pct(j.rows[1][2])}</p><p>${j.why}</p><div class="card"><h3>โจทย์ต่อยอด • ลองทำเองใน Excel</h3><p>${j.extra}</p><button onclick="csv(id,j)">↓ ดาวน์โหลด CSV</button></div><div class="row wrap"><button onclick="closePanel()">กลับออฟฟิศ</button><button onclick="start(id)">ลองอีกครั้ง</button><button class="gold" onclick="${n>=0?'start('+n+')':other>=0?'start('+other+')':'book()'}">${n>=0?'ภารกิจถัดไป':other>=0?'ลองทีม '+teams[1-t]:'ดูโจทย์ทั้งหมด'} ▶</button></div>`,t);setTimeout(()=>tone(760),120);setTimeout(()=>tone(990),240)}
+const towns=['โรสวูด','เกียวโต','สิงคโปร์','ลอนดอน']
+const meals=['สตูว์เห็ด','ข้าวแกงกะหรี่','ข้าวมันไก่','ฟิชแอนด์ชิปส์']
+const routes=[['walk','เดิน',0,36,0],['bus','รถเมล์',0,30,20],['rail','รถไฟฟ้า',0,22,40],['bike','สกู๊ตเตอร์',1800,16,30],['moto','มอเตอร์ไซค์',3200,12,40],['car','รถยนต์ไฟฟ้า',4800,8,55],['lux','รถหรู',13500,5,110]]
+let place='town',spots=[],journey=null,nearest=-1,moveTime=0
+const region=()=>Math.max(0,Math.min(Math.floor(level()/10),Math.trunc(Number(L.region)||0))),cityID=()=>region()%4
+const wage=()=>1+region()*.4,localCost=(n,z=region())=>Math.round(n*(1+z*.28))
+function transit(){let i=routes.findIndex(a=>has(a[0]));return i>=0?i:L.mode===1||L.mode===2?L.mode:0}
+const tomorrow=()=>Number.isInteger(L.move)?L.move:region(),fare=()=>localCost(routes[transit()][4],tomorrow()),trip=()=>Math.ceil(routes[transit()][3]/(has('house')?2:1)),rent=()=>has('house')?0:localCost(80,tomorrow())
+function dayRoute(){L.today=transit();L.todayTrip=trip()}
+function settle(){if(!['office','town','house'].includes(L.place))L.place='town';if(L.today==null&&L.log?.some(a=>a[0]===L.day&&a[1]==='ค่าเดินทาง'&&a[2]===-20)&&transit()===0)L.mode=1;L.stress=cap(+L.stress||0);if(!Number.isInteger(L.today)||!routes[L.today])dayRoute();enter(L.place)}
+function enter(dest){
+ place=dest;L.place=dest;journey=null;keys.clear();target=null;nearest=-1
+ let q=cityID(),town=dest==='town',office=dest==='office'
+ x=town?237:office?238:159;y=town?205:office?153:181
+ $('city').style.backgroundImage='url("map'+(town?q:office?[4,6,7,8][q]:5)+'.webp")'
+ $('where').textContent=towns[q]+'  ▾'
+ $('nav').querySelectorAll('[data-place]').forEach(e=>e.classList.toggle('here',dest===e.dataset.place))
+ const officeSpots=[
+ [100,83,'Credit Risk',()=>book(0),'รับงานวิเคราะห์สินเชื่อจากตาราง SQL และ Python'],
+ [240,78,'พี่มิน',boss,'ถามหัวหน้าเมื่อสงสัย รับเฉลยแลกกับความเครียด 5 หน่วย'],
+ [378,83,'Quant',()=>book(1),'ทดสอบกลยุทธ์ วัดผลตอบแทนและความเสี่ยง'],
+ [42,189,'น้ำเย็น',()=>activity(1,9,0,4,'ดื่มน้ำเย็นแล้ว'), '1 นาที • ลดเหนื่อย 9 และเครียด 4'],
+ [237,193,'มะลิ',()=>activity(3,6,8,16,'มะลิเข้ามาคลอเคลีย ♡'),'เล่นกับแมว 3 นาที • ลดเครียด 16 และหมดไฟ 8'],
+ [386,193,'บอร์ดเกม',board,'เดินหมากยึดช่องสุดท้าย • ใช้ 4 นาที']]
+ spots=town?[
+ [56,119,'บ้าน',()=>go('house'),'กลับบ้าน พักผ่อน เปลี่ยนชุด หรือเตรียมตัวสำหรับวันใหม่'],
+ [145,119,'เสื้อผ้า',()=>wardrobe(1),'ลองชุดและซื้อเสื้อผ้าใหม่'],
+ [239,119,'ร้านอาหาร',()=>storePage('food'),'เมนูประจำเมือง • '+meals[q]],
+ [335,119,'ร้านของใช้',()=>storePage('goods'),'ซื้อพรม ต้นไม้ โซฟา หรือบ้านใกล้ที่ทำงาน'],
+ [430,119,'ยานพาหนะ',garage,'เลือกรถสำหรับวันพรุ่งนี้ เดินทางสั้นลงก็มีเวลาฝึกมากขึ้น']
+ ]:office?officeSpots:[
+ [60,98,'ตู้เสื้อผ้า',()=>wardrobe(),'เปลี่ยนชุดที่มีในตู้ ซื้อชุดเพิ่มได้ที่ย่านร้านค้า'],
+ [201,64,'แต่งบ้าน',()=>storePage('decor'),'จัดของที่สะสมไว้เพื่อเพิ่มประสิทธิภาพการพักผ่อน'],
+ [228,143,'พักผ่อน',breakTime,'พัก 5 นาที ลดเหนื่อยและความเครียด'],
+ [404,98,'ครัว',snack,'ทำอาหารฟรี 6 นาที ลดความหิว 50'],
+ [362,184,'เข้านอน',bed,'สรุปบัญชีแล้วเริ่มวันใหม่']]
+ const layout=[null,[[86,81],[242,79],[384,81],[51,180],[230,197],[400,187]],[[89,88],[236,90],[385,88],[51,187],[239,196],[403,188]],[[86,84],[239,82],[383,84],[50,188],[235,195],[405,184]]]
+ if(office&&q)spots.forEach((s,i)=>[s[0],s[1]]=layout[q][i])
+ $('pins').innerHTML=spots.map(([a,b,label],i)=>`<button class="pin" style="left:${a/4.8}%;top:${(b-(office&&i<3?33:0))/2.4}%" onclick="walkTo(${i})">${label}</button>`).join('')
+ $('pins').hidden=false
+ announce()
+}
+function announce(index=-1){
+ nearest=index
+ let spot=spots[index],button=$('action')
+ $('speech').textContent=spot?spot[4]:place==='town'?'เดินเล่นในย่าน '+towns[cityID()]+(L.today?' หรือไปทำงานด้วย'+routes[L.today][1]:' หรือเดินไปทำงาน')+' • วันนี้กันเวลาไปกลับไว้ '+L.todayTrip+' นาที':place==='office'?'เลือกโต๊ะรับงาน หรือแวะพักกับมะลิที่มุมบอร์ดเกม':'พักให้พอก่อนวันทำงานถัดไป แวะครัวได้ถ้าหิว'
+ button.textContent=(spot?spot[2]:place==='office'?'เลือกงาน':place==='town'?'ไปทำงาน':'จบวัน')+' ▶'
+ button.onclick=spot?spot[3]:place==='office'?()=>book():place==='town'?()=>go('office'):bed
+}
+function clampPoint(a,b){
+ if(place==='town')return [Math.max(15,Math.min(465,a)),Math.max(184,Math.min(222,b))]
+ if(place==='office')return [Math.max(30,Math.min(450,a)),Math.max(129,Math.min(184,b))]
+ let u=Math.max(114,Math.min(201,b))
+ return [Math.max(53+Math.abs(u-142)*2,Math.min(425-Math.abs(u-142)*2,a)),u]
+}
+function walkTo(i){
+ let [a,b]=spots[i],[tx,ty]=clampPoint(a,b+27)
+ target={x:tx,y:ty,i};tone(430);document.activeElement.blur()
+}
+$('city').onclick=e=>{
+ if(journey)return
+ let b=e.target.getBoundingClientRect(),a=Math.round((e.clientX-b.left)*480/b.width),v=Math.round((e.clientY-b.top)*240/b.height)
+ let i=spots.findIndex(([p,q])=>Math.abs(a-p)<42&&Math.abs(v-q)<41)
+ if(i>=0)return walkTo(i)
+ let [tx,ty]=clampPoint(a,v);target={x:tx,y:ty}
+}
+function go(dest,then){
+ if(journey||freeze)return
+ if(modal.open)closePanel()
+ if(dest===place){if(then)then();return}
+ if(place!=='office'&&dest!=='office'){enter(dest);persist();if(then)then();return}
+ journey={start:performance.now(),dest,then};target=null;keys.clear();$('pins').hidden=true
+ $('speech').textContent=routes[L.today][1]+' • '+towns[cityID()]+' • ไปกลับ '+L.todayTrip+' นาที (หักไว้ตอนเริ่มวันแล้ว)'
+ $('action').textContent='ข้าม ▶';$('action').onclick=arrive;tone(300)
+}
+function arrive(){
+ if(!journey)return
+ let {dest,then}=journey;enter(dest);persist();tone(620);if(then)then()
+}
+function ride(time){
+ let z=Math.min(1,(time-journey.start)/1800),v=L.today,a=Math.round(-40+z*560),b=181
+ r(0,0,480,240,'#10133077');r(0,152,480,57,'#35354b');r(0,151,480,3,gold)
+ for(let l=-1;l<12;l++)r(l*48-Math.round(z*192)%48,195,23,2,white)
+ if(v===0)doll(a,b,L.style,Math.round(Math.sin(time/50)*2))
+ else{
+ let w=[0,68,112,31,39,55,79][v],col=['',gold,'#e6edff',mint,'#ff7733','#8ed4fd','#d75164'][v]
+ if(v<=2){
+ box(a-w/2,b-35,w,33,col)
+ for(let i=0;i<w-10;i+=14)box(a-w/2+3+i,b-31,12,14,'#437088')
+ r(a-w/2+1,b-12,w-2,4,v===1?'#b54442':'#166da8')
+ if(v===2){r(0,b+5,480,3,ink);r(0,b+9,480,2,white)}
+ }else if(v<=4){doll(a,b-1,L.style);box(a-w/2,b-11,w,9,col);box(a+10,b-24,4,19,col);r(a+10,b-24,6,3,ink)}
+ else{box(a-w/4,b-23,Math.floor(w*.55),14,col);box(a-w/4+4,b-20,Math.floor(w*.43),9,'#456082');box(a-w/2,b-13,w,13,col);r(a+w/2-7,b-10,5,4,white)}
+ for(let dir of [-1,1]){let l=a+dir*Math.floor(w*.32);box(l-5,b-5,11,11,'#444659');r(l-2,b-2,5,5,white)}
+ }
+ r(0,235,480,5,'#131426');r(0,235,Math.round(z*480),5,mint)
+ if(z>=1)arrive()
+}
+function kitten(a,b,time){
+ box(a-8,b-9,16,10,'#ffa85c');box(a-7,b-16,14,11,'#ffbd7a')
+ for(let i of [-6,3]){r(a+i,b-18,4,4,ink);r(a+i+1,b-17,2,3,'#ff965f');r(a+i+1,b-12,2,3,ink)}
+ r(a-2,b-8,5,6,white);r(a-1,b-9,3,2,'#be6678')
+ r(a+7,b-5,6,3,'#f8ab58');r(a+11,b-9+Math.round(Math.sin(time/210)*2),3,7,'#ffb765')
+}
+function frame(time){
+ requestAnimationFrame(frame);if(time-moveTime<22||modal.open)return;moveTime=time;c.clearRect(0,0,480,240)
+ if(journey){ride(time);return}
+ let held=(a,b)=>+(keys.has(a)||keys.has(b)),step=v=>Math.max(-6,Math.min(6,v)),dx=target?step(target.x-x):3*(held('d','arrowright')-held('a','arrowleft')),dy=target?step(target.y-y):3*(held('s','arrowdown')-held('w','arrowup'))
+ ;[x,y]=clampPoint(x+dx,y+dy)
+ if(target&&x===target.x&&y===target.y){let i=target.i;target=null;if(i!=null){announce(i);spots[i][3]()}}
+ if(dx||dy){
+ let dist=spots.map(([a,b])=>{let [u,v]=clampPoint(a,b+27);return Math.hypot(x-u,y-v)})
+ let i=Math.min(...dist)<32?dist.indexOf(Math.min(...dist)):-1;if(i!==nearest)announce(i)
+ }
+ let bounce=Math.round(Math.sin(time/260)*1.5)
+ if(place==='office'){actor(spots[1][0]+48,spots[1][1]+31,0);kitten(spots[4][0],spots[4][1]+27,time)}
+ if(place==='house'){
+ if(cityID()){
+ let hue=[gold,'#ffb7d9',mint,'#ed8556'][cityID()]
+ box(288,50,15,17,'#704d4b');r(290,52,11,13,hue);r(294,55,3,8,ink);r(292,56,7,3,white)
+ }
+ if(has('plant'))plant(151,112)
+ if(has('rug')){box(115,159,53,14,'#7c324b');r(117,161,49,10,'#c06d63');r(134,164,14,4,gold)}
+ if(has('sofa')){box(229,122,39,16,'#409687');box(228,130,41,9,mint)}
+ }
+ r(x-10,y-1,20,3,'#251f3766');doll(x,y,L.style,dx||dy?Math.round(Math.sin(time/60)*2):0)
+ for(let i=0;i<5;i++){r(x-5+i,y-51+i+bounce,11-i*2,1,ink);if(i<4)r(x-4+i,y-51+i+bounce,9-i*2,1,gold)}
+}
+function activity(m,f,b,s,message,h=0){
+ if(!affordable(m))return
+ advance(m*60);L.f=cap(L.f-f);L.h=cap(L.h-h);L.b=cap(L.b-b);L.stress=cap(L.stress-s);persist();hud()
+ if(modal.open)closePanel();tone(760);$('speech').textContent=message+' • ใช้เวลา '+m+' นาที'
+}
+function board(){
+ if(!affordable(4))return
+ let stones=8
+ function turn(n){
+ stones-=n
+ if(!stones)return activity(4,4,14,18,'ชนะแล้ว! ยึดช่องสุดท้ายได้ ลดเครียด 18')
+ if(n)stones-=Math.min(stones,1+Math.floor(Math.random()*2))
+ if(!stones)return activity(4,4,8,10,'หัวหน้าเก็บชิ้นสุดท้าย ลองแก้มือได้ • ลดเครียด 10')
+ panel('BREAK ROOM',`<h2>แข่งเก็บหมากกับพี่มิน</h2>สลับกันหยิบ 1 หรือ 2 ชิ้น ใครหยิบชิ้นสุดท้ายชนะ • จบเกมใช้ 4 นาที<h2 style="color:var(--gold)">${'◆ '.repeat(stones)}</h2><button id="one">หยิบ 1</button> <button id="two" ${stones<2?'disabled':''}>หยิบ 2</button>`)
+ $('one').onclick=()=>turn(1);$('two').onclick=()=>turn(2)
+ }
+ turn(0)
+}
+function boss(){
+ panel('MENTOR • พี่มิน','<h2>สงสัยงานไหนอยู่?</h2><p>เปิดงานแล้วกด “ถามหัวหน้า” เพื่อดูเฉลย ความเครียดเพิ่ม 5 หน่วยต่อครั้ง ถ้าสะสมถึง 85 ให้พักก่อนรับงานใหม่</p>'+workList(null,true))
+}
+function workList(team=null,help=false){
+ return [0,1].filter(t=>team==null||team===t).map(t=>`<h3>${teams[t]} Analyst</h3>${Array.from({length:12},(_,n)=>n<3?t*3+n:6+(n-3)*2+t).map(k=>{
+ let i=k-6,lv=i<0?1:cases[i][1],q=quote(k)
+ return `<button class="job" ${level()<lv?'disabled':''} onclick="openJob(${k},${help})"><span>${done.includes(k)?'✓ ':''}${i<0?jobs[k].name:cases[i][0]}</span><small>LV ${lv} · ${i<0?'Sheet':lang(i)} · ${cash(q.pay)} · ${q.m} นาที · ${q.xp} XP</small></button>`
+ }).join('')}`).join('')
+}
+function openJob(k,help=false){
+ if(place!=='office')return go('office',()=>openJob(k,help))
+ if(k<6)start(k);else lab(k-6)
+ if(help&&$('help'))askBoss()
+}
+function book(t=null){
+ panel('QUEST LOG • '+done.length+' / 24',`<div class="row wrap"><button onclick="book(0)">Credit Risk</button><button onclick="book(1)">Quant</button><button onclick="practice()">โจทย์ต่อยอด CSV</button></div>
+ <p class="muted">LV ${level()} · อีก ${200-L.xp%200} XP จะขึ้นเลเวล • ${place==='office'?'เลือกงานเพื่อเริ่ม':'เลือกงานแล้วเดินทางไปออฟฟิศอัตโนมัติ'} • ผ่านแล้วเล่นซ้ำกับข้อมูลใหม่ได้</p>${workList(t)}`,t===1)
+}
+function home(msg=''){panel('REST',`<h2>${msg||'เลือกที่พัก'}</h2><p>เหนื่อย ${Math.round(L.f)} • หิว ${Math.round(L.h)} • เครียด ${Math.round(L.stress)} • หมดไฟ ${Math.round(L.b)}</p><button onclick="go('house',bed)">กลับไปนอน</button> <button onclick="go('town',()=>storePage('food'))">ร้านอาหาร</button> <button onclick="go('house',snack)">ครัวที่บ้าน</button> <button onclick="go('office',board)">เล่นบอร์ดเกม</button>`)}
+function storePage(type,note=''){
+ let food=type==='food',decor=type==='decor'
+ let products=food?[[meals[cityID()],65,65],['ข้าวกล่อง',35,32],['มื้อพิเศษ',95,95]]:catalog.map(([k,name,price,info],i)=>[name,price,info,i,k]).filter(([name,price,info,i,k])=>[1,2,3,6].includes(i)&&(!decor||i!==6&&L.owned.includes(k)))
+ panel((food?'CAFÉ':decor?'HOME':'MARKET')+' • '+cash(L.cash),`<h2>${food?towns[cityID()]+' • อาหาร':decor?'จัดห้อง':'ของแต่งบ้านและที่พัก'}</h2><div class="result">${note}</div>
+ ${products.map(([name,amount,info,i,k],idx)=>{
+ let price=localCost(amount),own=L.owned.includes(k)
+ return `<div class="item"><div>${name}<br><small>${food?'ลดหิว '+info+' · 2 นาที':info}</small></div><button ${!own&&L.cash<price||own&&!decor?'disabled':''} onclick="purchase('${type}',${food?idx:i},${price})">${own?decor?(has(k)?'เก็บ':'วาง'):'มีแล้ว':cash(price)}</button></div>`
+ }).join('')||'<p>ยังไม่มีเฟอร์นิเจอร์ ลองแวะร้านของใช้</p>'}<button onclick="go('town',garage)" ${decor||food?'hidden':''}>ดูยานพาหนะ</button>`)
+}
+function purchase(type,i,price){
+ if(type==='food'){if(price>L.cash||!affordable(2))return;record([meals[cityID()],'ข้าวกล่อง','มื้อพิเศษ'][i],-price);return activity(2,3,0,3,'อิ่มแล้ว',[65,32,95][i])}
+ let [k,name]=catalog[i]
+ if(!L.owned.includes(k)){if(price>L.cash)return;record(name,-price);L.owned.push(k)}
+ L.equipped=has(k)?L.equipped.filter(a=>a!==k):L.equipped.concat(k)
+ persist();hud();storePage(type,name+(has(k)?' • ใช้งานแล้ว':' • เก็บแล้ว'))
+}
+function garage(){
+ panel('TRANSIT • '+cash(L.cash),`<h2>เลือกการเดินทางพรุ่งนี้</h2><p>วันนี้ใช้${routes[L.today][1]} • เลือกได้วันละหนึ่งแบบและเปลี่ยนก่อนนอนได้ ราคาตั๋วหรือค่าเดินทางหักตอนเช้า</p>${routes.map(([k,name,price,m,f],i)=>{
+ let cost=L.owned.includes(k)?0:localCost(price)
+ return `<div class="item"><div>${name}<br><small>ไปกลับ ${Math.ceil(m/(has('house')?2:1))} นาที • ${cash(localCost(f))} / วัน</small></div><button onclick="chooseRide(${i})" ${cost>L.cash||transit()===i?'disabled':''}>${transit()===i?'✓ เลือกแล้ว':cost?'ซื้อ '+cash(cost):'เลือก'}</button></div>`
+ }).join('')}`)
+}
+function chooseRide(i){
+ let [k,name,p]=routes[i],cost=localCost(p)
+ if(!L.owned.includes(k)&&p){if(L.cash<cost)return;record(name,-cost);L.owned.push(k)}
+ L.equipped=L.equipped.filter(a=>!routes.some(r=>a===r[0]));L.mode=i
+ if(i>=3)L.equipped.push(k)
+ persist();hud();garage()
+}
+function offerCity(){return Math.floor(level()/10)>region()?'<p><button class="gold" onclick="cities()">★ เลือกย้ายสำนักงาน</button></p>':''}
+function cities(){
+ let tier=Math.floor(level()/10)
+ panel('RELOCATION • LV '+level(),`<h2>เลือกบ้านและสำนักงาน</h2><p>ย้ายฟรีเมื่อเริ่มวันถัดไป ทุก 10 เลเวลจะมีข้อเสนอใหม่ หลังลอนดอนจะวนกลับมา 4 เมืองเดิมในตำแหน่งที่สูงขึ้น บ้านและของที่ซื้อแล้วติดตัวไปด้วย</p>${Array.from({length:Math.max(4,tier+2)},(_,i)=>`<div class="item"><div>LV ${i*10||1} · ${towns[i%4]} ${i>=4?'รุ่น '+(1+Math.floor(i/4)):''}<br><small>ค่าจ้าง ×${(1+i*.4).toFixed(1)} · ค่าเช่า ${cash(has('house')?0:localCost(80,i))} · อาหาร ${cash(localCost(65,i))}</small></div><button onclick="L.move=${i};persist();cities()" ${i>tier?'disabled':''}>${i>tier?'ล็อก':L.move===i?'✓ พรุ่งนี้':region()===i?'อยู่ต่อ':'ย้าย'}</button></div>`).join('')}`)
+}
+function guide(){panel('FIELD GUIDE',`<h2>หนึ่งวันใน Risk Quest</h2><p>คลิกป้ายเพื่อเดินไปทำกิจกรรม หรือใช้ลูกศร / WASD แล้วกด Space ใกล้จุดหมาย</p><p>บ้าน • นอน ทำอาหารฟรี เปลี่ยนเสื้อผ้าและวางของ</p><p>ย่านร้านค้า • ซื้อชุด อาหาร ของแต่งบ้านและยานพาหนะ</p><p>ออฟฟิศ • ฝึกตาราง SQL และ Python ถามหัวหน้า ดื่มน้ำ เล่นกับแมวและเล่นบอร์ดเกม</p><p>วันละ 120 นาที นับเฉพาะแท็บที่เปิดอยู่ หักเวลาและค่าเดินทางไปกลับล่วงหน้าวันละครั้ง งานใช้เวลาขั้นต่ำตามป้าย เมื่อครบวัน งานที่ยังไม่ส่งจะเริ่มใหม่</p><p>หิว เหนื่อย เครียด หรือหมดไฟถึง 85 จะรับงานใหม่ไม่ได้ งานซ้ำติดกันได้รางวัลน้อยลง ทุก 200 XP เพิ่มหนึ่งเลเวล ทุก 10 เลเวลเลือกเมืองใหม่ได้</p><button onclick="cities()">ดูเมือง</button> <button onclick="book()">ดูงาน</button>`)}
+// name, level, task, sample solution, evaluation on a second data set, takeaway
+const cases=[
+['ลูกหนี้ค้างชำระ',2,'นับสัญญาที่ค้างอย่างน้อย 30 วัน (days) ในตาราง loans ด้วย COUNT','SELECT COUNT(*) FROM loans WHERE days >= 30',a=>a.filter(r=>r.days>=30).length,'จำนวนบัญชีบอกปริมาณงานติดตาม แต่ยังไม่บอกมูลหนี้ที่เสี่ยง'],
+['กำไรหลังค่าธรรมเนียม',2,'รวมกำไรสุทธิทุกดีลจาก trades ด้วย SUM โดยหัก fee ออกจาก pnl ก่อนรวม','SELECT SUM(pnl - fee) FROM trades',a=>sumOf(a,r=>r.pnl-r.fee),'ต้นทุนเล็กน้อยต่อครั้งสะสมจนกลยุทธ์ที่ดูมีกำไรอาจขาดทุนได้'],
+['รวมความเสียหาย',3,'ใช้ Python รวมยอด balance × pd × lgd ของทุกสัญญาใน rows แล้ว print ยอดเป็นบาท','print(sum(r["balance"] * r["pd"] * r["lgd"] for r in rows))',a=>sumOf(a,r=>r.balance*r.pd*r.lgd),'รวมความเสียหายรายสัญญาเพื่อรักษาความแตกต่างของยอดและความเสี่ยง'],
+['สัดส่วนดีลที่ชนะ',3,'พิมพ์สัดส่วนดีลที่ pnl หัก fee แล้วมากกว่า 0 เป็นทศนิยม 0 ถึง 1','print(sum(r["pnl"] > r["fee"] for r in rows) / len(rows))',a=>a.filter(r=>r.pnl>r.fee).length/a.length,'ชนะบ่อยไม่ได้แปลว่ากำไรรวมสูง ต้องเทียบขนาดกำไรและขาดทุนด้วย'],
+['มูลหนี้เสี่ยงรายกลุ่ม',5,'จัดกลุ่มตาม team หา SUM(balance) เฉพาะ days ≥ 30 แล้วคืนยอดสูงสุดเพียงค่าเดียว','SELECT SUM(balance) FROM loans WHERE days >= 30 GROUP BY team ORDER BY 1 DESC LIMIT 1',a=>Math.max(...groups(a,r=>r.days>=30?r.balance:0)),'ลองแสดงชื่อกลุ่มด้วยเพื่อตรวจว่าควรจัดทีมติดตามไปที่ไหน'],
+['โต๊ะที่ทำผลงานต่ำสุด',5,'จัดกลุ่มตาม team คืนกำไรสุทธิรวมของทีมที่ทำได้น้อยที่สุดเพียงตัวเลขเดียว','SELECT SUM(pnl-fee) FROM trades GROUP BY team ORDER BY 1 LIMIT 1',a=>Math.min(...groups(a,r=>r.pnl-r.fee)),'ดูจำนวนดีลและเงินทุนของแต่ละทีมเพิ่มก่อนตัดสินผลงาน'],
+['วิกฤตลูกหนี้',7,'คำนวณ EL รวมเมื่อ PD เพิ่มเป็น 1.8 เท่าแต่ไม่เกิน 1 และ LGD เพิ่ม 0.1 แต่ไม่เกิน 1','print(sum(r["balance"] * min(1,r["pd"]*1.8) * min(1,r["lgd"]+.1) for r in rows))',a=>sumOf(a,r=>r.balance*Math.min(1,r.pd*1.8)*Math.min(1,r.lgd+.1)),'การจำกัดค่าให้อยู่ในช่วงที่เป็นไปได้ช่วยให้แบบจำลองตีความได้'],
+['ขาดทุนจากจุดสูงสุด',7,'เริ่มด้วยเงิน 10,000 บาท บวก pnl ลบ fee ตามลำดับ id หาการลดลงจากยอดสูงสุดก่อนหน้าที่มากที่สุด เป็นจำนวนบาทบวก','v = peak = 10000\ndd = 0\nfor r in rows:\n    v += r["pnl"] - r["fee"]\n    peak = max(peak,v)\n    dd = max(dd,peak-v)\nprint(dd)',a=>{let v=0,p=0,m=0;for(let r of a){v+=r.pnl-r.fee;p=Math.max(p,v);m=Math.max(m,p-v)}return m},'ลำดับของการขาดทุนสำคัญ แม้กำไรปลายงวดเท่ากัน'],
+['สัดส่วนหนี้เกิน 90 วัน',10,'หาอัตราส่วนยอด balance ที่ days ≥ 90 ต่อยอดทั้งหมด คืนเป็นทศนิยม ใช้ CASE WHEN และระวังการหารจำนวนเต็ม','SELECT 1.0*SUM(CASE WHEN days>=90 THEN balance ELSE 0 END)/SUM(balance) FROM loans',a=>sumOf(a,r=>r.days>=90?r.balance:0)/sumOf(a,r=>r.balance),'การถ่วงด้วยยอดหนี้ต่างจากการนับจำนวนบัญชี'],
+['ค่าเฉลี่ยเคลื่อนที่',10,'ใช้ window function หาเฉลี่ยกำไรสุทธิย้อนหลัง 3 ดีลรวมดีลปัจจุบัน ตาม id แล้วคืนค่าของดีลล่าสุด','SELECT AVG(pnl-fee) OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM trades ORDER BY id DESC LIMIT 1',a=>sumOf(a.slice(-3),r=>r.pnl-r.fee)/3,'หน้าต่างที่มองแต่อดีตช่วยป้องกันการนำข้อมูลอนาคตมาใช้'],
+['ประเมินความแม่นของ PD',15,'ให้ days ≥ 90 เป็นเหตุการณ์ผิดนัด คำนวณ Brier score หรือค่าเฉลี่ยของ (pd − ผลจริง 0 หรือ 1)²','print(sum((r["pd"] - int(r["days"]>=90))**2 for r in rows)/len(rows))',a=>sumOf(a,r=>(r.pd-Number(r.days>=90))**2)/a.length,'ค่ายิ่งต่ำยิ่งดี ควรเทียบกับโมเดลฐานบนข้อมูลนอกชุดฝึกและกำหนดช่วงเวลาผลจริงให้ตรงกับ PD'],
+['ความเสี่ยงหางซ้าย',15,'หาค่าเฉลี่ยของกำไรสุทธิในกลุ่มแย่สุด 25% ของดีล ปัดจำนวนดีลขึ้นและคงเครื่องหมายกำไรขาดทุน','import math\na = sorted(r["pnl"]-r["fee"] for r in rows)\nk = math.ceil(len(a)*.25)\nprint(sum(a[:k])/k)',a=>{let n=Math.ceil(a.length/4);return a.map(r=>r.pnl-r.fee).sort((a,b)=>a-b).slice(0,n).reduce((a,b)=>a+b)/n},'ต้องดูขนาดความเสียหายเมื่ออยู่ในกลุ่มผลลัพธ์แย่ที่สุดด้วย'],
+['จัดอันดับความเสี่ยง',20,'ใช้ CTE และ ROW_NUMBER เลือกสัญญาที่มี EL สูงสุดของแต่ละ team แล้วรวม EL ของสัญญาที่เลือก','WITH ranked AS (SELECT balance*pd*lgd AS el, ROW_NUMBER() OVER (PARTITION BY team ORDER BY balance*pd*lgd DESC) AS n FROM loans) SELECT SUM(el) FROM ranked WHERE n=1',a=>sumOf([...new Set(a.map(r=>r.team))],t=>Math.max(...a.filter(r=>r.team===t).map(r=>r.balance*r.pd*r.lgd))),'ลองเปรียบเทียบกับ EL รวมเพื่อประเมินการกระจุกตัว'],
+['สัญญาณจากดีลก่อน',20,'ใช้ LAG แยกตาม team เรียง id รวมกำไรสุทธิของดีลที่ดีลก่อนหน้าทีมเดียวกันมีกำไรสุทธิเป็นบวก ถ้าไม่มีให้คืน 0','WITH x AS (SELECT pnl-fee AS net, LAG(pnl-fee) OVER(PARTITION BY team ORDER BY id) AS prev FROM trades) SELECT COALESCE(SUM(net),0) FROM x WHERE prev>0',a=>{let p={};return sumOf(a,r=>{let n=r.pnl-r.fee,v=p[r.team]>0?n:0;p[r.team]=n;return v})},'ทดสอบซ้ำกับช่วงเวลาที่ไม่ได้ใช้คิดกฎนี้ก่อนตัดสินใจ'],
+['ตั้งเกณฑ์แจ้งเตือน',25,'ลองเกณฑ์ PD 0.05, 0.15, 0.30 แจ้งเตือนเมื่อ pd ≥ เกณฑ์ เสีย 500 บาทต่อการแจ้งทุกครั้ง ถ้าไม่แจ้งและ days ≥ 90 เสีย balance × lgd คืนต้นทุนรวมต่ำสุด','def cost(t):\n    return sum(500 if r["pd"]>=t else r["balance"]*r["lgd"] if r["days"]>=90 else 0 for r in rows)\nprint(min(cost(t) for t in [.05,.15,.30]))',a=>Math.min(...[.05,.15,.3].map(t=>sumOf(a,r=>r.pd>=t?500:r.days>=90?r.balance*r.lgd:0))),'การแจ้งเตือนไม่ได้ป้องกันการผิดนัดได้ทุกครั้งในงานจริง ลองเพิ่มอัตราสำเร็จในแบบจำลอง'],
+['ทดสอบนอกชุดฝึก',25,'แบ่งครึ่งตามลำดับ id โดยปัดขนาดครึ่งแรกลง เลือก team ที่มีกำไรสุทธิรวมสูงสุดในครึ่งแรก ถ้าเสมอเลือกตามอักษร แล้วพิมพ์กำไรสุทธิรวมของทีมนั้นในครึ่งหลัง','n=len(rows)//2\ndef net(data,t):\n    return sum(r["pnl"]-r["fee"] for r in data if r["team"]==t)\nbest=max(sorted({r["team"] for r in rows[:n]}), key=lambda t:net(rows[:n],t))\nprint(net(rows[n:],best))',a=>{let i=a.length>>1,f=(b,t)=>sumOf(b,r=>r.team===t?r.pnl-r.fee:0),tr=a.slice(0,i),t=[...new Set(tr.map(r=>r.team))].sort().sort((s,t)=>f(tr,t)-f(tr,s))[0];return f(a.slice(i),t)},'ถ้าผลแย่กว่าชุดฝึกมาก ให้พิจารณาว่าการเลือกทีมอาศัยโชคหรือไม่'],
+['สมมติฐานเงินคืน',30,'ใช้ CTE หา EL รวมแต่ละ team หลังลด LGD ลง 20% แบบสัมพัทธ์ เฉพาะรายที่ balance มากกว่าค่าเฉลี่ยของทีม คืนค่า EL ของทีมที่สูงที่สุด','WITH x AS (SELECT *, AVG(balance) OVER(PARTITION BY team) AS avg_b FROM loans) SELECT SUM(balance*pd*lgd*CASE WHEN balance>avg_b THEN 0.8 ELSE 1 END) FROM x GROUP BY team ORDER BY 1 DESC LIMIT 1',a=>Math.max(...groups(a,r=>{let u=a.filter(v=>v.team===r.team);return r.balance*r.pd*r.lgd*(r.balance>sumOf(u,v=>v.balance)/u.length?.8:1)})),'ตรวจความสมเหตุสมผลของอัตราเรียกคืนกับข้อมูลจริงแยกตามขนาดสัญญา'],
+['ขาดทุนสะสมรายทีม',30,'ใช้ CTE ต่อยอด window function หา P&L สุทธิสะสมตาม id แยกตาม team แล้วคืนการลดลงจากยอดสูงสุดที่มากที่สุดในทุกทีม รวมฐานเริ่มต้น 0','WITH a AS (SELECT team,id,SUM(pnl-fee) OVER(PARTITION BY team ORDER BY id) AS v FROM trades), b AS (SELECT v,MAX(v) OVER(PARTITION BY team ORDER BY id) AS peak FROM a) SELECT MAX(MAX(0,peak)-v) FROM b',a=>Math.max(...[...new Set(a.map(r=>r.team))].map(t=>cases[7][4](a.filter(r=>r.team===t)))),'แยกความเสี่ยงรายทีมออกจากความเสี่ยงพอร์ตรวมเพื่อหาแหล่งขาดทุน']
+]
+const sumOf=(a,f)=>a.reduce((n,r)=>n+f(r),0),groups=(a,f)=>[...new Set(a.map(r=>r.team))].map(t=>sumOf(a.filter(r=>r.team===t),f))
+function dataset(i,seed){
+ let random=n=>{seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+ return Array.from({length:6+2*Math.floor(i/2)+Math.min(18,Math.floor(level()/4))},(_,k)=>{
+ let row={id:k+1,team:'ABC'[k%3]}
+ return i%2?{...row,pnl:random(750)-350,fee:5+random(20)}:{...row,balance:(random(90)+10)*1000,days:[0,12,30,45,90,120][(k+random(3))%6],pd:(1+random(65))/100,lgd:(2+random(8))/10}
+ })
+}
+let labID=-1,labRows,labSeed,drafts={},labFrame,runTimer
+const lang=i=>cases[i][3].startsWith('SELECT')||cases[i][3].startsWith('WITH')?'SQL':'Python'
+function lab(i){
+ if(place!=='office'||level()<cases[i][1])return
+ let key=i+6,why=block(key);if(why)return home(why)
+ labID=i;started=L.sec;labSeed=17+L.day*193+L.count*47+L.log.length*317+i*107;labRows=dataset(i,labSeed)
+ let [name,lv,task]=cases[i],sql=lang(i)==='SQL',cols=Object.keys(labRows[0]),q=quote(key)
+ panel(lang(i)+' • LV '+lv+' • '+cash(q.pay)+' • '+q.xp+' XP',`<h2>${name}</h2><p>${task}</p><small>${sql?'SQLite • '+(i%2?'trades':'loans')+' • คืนตัวเลขหนึ่งแถวหนึ่งคอลัมน์':'Python 3 • rows เป็น list ของ dict • ใช้ print แสดงผลเลขเดียว'} · ขั้นต่ำ ${q.m} นาที</small>
+ <div class="scroll data"><table><tr>${cols.map(k=>'<th>'+k+'</th>').join('')}</tr>${labRows.map(row=>'<tr>'+Object.values(row).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</table></div>
+ <details><summary>คู่มือ ${lang(i)} • อ่านข้อมูลและเริ่มเขียน</summary>
+ <p>${i%2?'pnl คือกำไรขาดทุนก่อนหักค่าธรรมเนียม fee หน่วยเป็นบาท team คือทีมซื้อขาย':'balance คือยอดหนี้เป็นบาท days คือวันค้างชำระ pd คือโอกาสผิดนัด lgd คือสัดส่วนที่เสียเมื่อผิดนัด team คือกลุ่มลูกหนี้'}</p>
+ ${sql?'SELECT เลือกสิ่งที่จะคืน FROM ระบุตาราง WHERE กรองแถวก่อนคำนวณ ตัวอย่างหาค่าเฉลี่ยของกลุ่ม A':'แต่ละแถวใน rows เป็น dict ใช้ชื่อคอลัมน์ในวงเล็บเหลี่ยมเพื่ออ่านค่า ตัวอย่างรวมยอดของกลุ่ม A'}
+ <pre class="code">${sql?"SELECT AVG("+(i%2?"pnl":"balance")+") FROM "+(i%2?"trades":"loans")+" WHERE team = 'A'":"total = 0\nfor r in rows:\n    if r['team'] == 'A':\n        total += r['"+(i%2?"pnl":"balance")+"']\nprint(total)"}</pre>
+ <small>ใช้ Ctrl / ⌘ + Enter เพื่อรัน • เปรียบเทียบเลขจริง คลาดเคลื่อนได้ไม่เกิน 0.00001 • ใช้ข้อมูลจำลองเท่านั้น</small></details>
+ <textarea id="source" spellcheck="false" aria-label="โค้ด" oninput="drafts[labID]=this.value;$('submitCode').hidden=true">${clean(drafts[i]??(sql?'SELECT * FROM '+(i%2?'trades':'loans')+' LIMIT 5':'# ลองดูข้อมูลรายการแรก\nprint(rows[0])'))}</textarea>
+ <div class="row wrap"><button id="execute" class="gold" onclick="executeLab()">▶ Run</button><button onclick="askBoss()">ถามหัวหน้า +5 เครียด</button><button onclick="book(${i%2})">รายการงาน</button></div>
+ <pre id="output" class="code" role="status">รันกับข้อมูลนี้และข้อมูลตรวจอีกชุด • โหลดเครื่องมือครั้งแรกผ่านอินเทอร์เน็ต</pre>
+ <button class="gold" id="submitCode" hidden>ส่งรายงาน</button><div id="help"></div>`,i%2)
+}
+function askBoss(){
+ if(!$('help')||$('help').textContent)return
+ let clue=$('source')?cases[labID][3]:j.slide?'PD '+pct(j.rows[1][1])+' • LGD '+pct(j.rows[1][2]):j.formula
+ L.stress=cap((L.stress||0)+5);hud();persist()
+ $('help').innerHTML='<div class="card">พี่มิน • ลองไล่ดูทีละขั้น <pre class="code">'+clean(clue)+'</pre>ความเครียด +5 '+($('source')||$('formula')?'<button onclick="useHint()">ลองใช้ตัวอย่าง</button>':'')+'</div>'
+ $('help').scrollIntoView({block:'nearest'})
+}
+function useHint(){
+ let e=$('source')||$('formula')
+ if(!e)return
+ e.value=$('source')?cases[labID][3]:j.formula;e.dispatchEvent(new Event('input'));e.focus()
+}
+function stopLab(){clearTimeout(runTimer);labFrame?.remove();labFrame=null}
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='source')return
+ if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');e.target.dispatchEvent(new Event('input'))}
+ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();if(!$('execute').disabled)executeLab()}
+})
+function executeLab(){
+ stopLab()
+ let i=labID,code=$('source').value,output=$('output'),button=$('execute'),submit=$('submitCode'),other=dataset(i,labSeed+12345)
+ button.disabled=true;submit.hidden=true;output.textContent='กำลังโหลด '+lang(i)+'…'
+ let frame=document.createElement('iframe');labFrame=frame;frame.hidden=true;frame.sandbox='allow-scripts'
+ const finish=text=>{stopLab();button.disabled=false;output.textContent=text}
+ // An opaque-origin frame owns a disposable worker, separate from account and save storage.
+ frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; worker-src blob:"><script>
+ let w=new Worker(URL.createObjectURL(new Blob(['('+(${runner.toString()}).toString()+')()'],{type:'text/javascript'})))
+ w.onmessage=e=>parent.postMessage(e.data,'*')
+ w.onerror=e=>parent.postMessage({error:e.message||'โหลด worker ไม่สำเร็จ'},'*')
+ onmessage=e=>w.postMessage(e.data)
+ <\/script>`
+ frame.onload=()=>frame.contentWindow.postMessage({code,lang:lang(i),sets:[labRows,other],name:i%2?'trades':'loans'},'*')
+ runTimer=setTimeout(()=>finish('หมดเวลาโหลดหรือประมวลผล ลองตรวจเน็ตและลูปในโค้ดแล้วรันใหม่'),90000)
+ frame.receive=data=>{
+ if(data.error)return finish(String(data.error).slice(-800))
+ if(data.loading){output.textContent='กำลังประมวลผล…';clearTimeout(runTimer);runTimer=setTimeout(()=>finish('โค้ดเกินเวลา 5 วินาที ลองตรวจลูป'),5000);return}
+ let out=data.values,valid=[labRows,other].map((rows,k)=>String(out[k]).trim()!==''&&Math.abs(Number(out[k])-cases[i][4](rows))<.00001)
+ finish('ผลลัพธ์ › '+String(out[0]).slice(0,700)+'\n'+(valid[0]?valid[1]?'✓ ผ่านทั้งสองชุดข้อมูล':'ตรวจชุดที่สองไม่ผ่าน อย่ายึดตัวเลขจากตัวอย่าง':'ลองตรวจหน่วย เงื่อนไข และรูปแบบผลลัพธ์'))
+ if(valid.every(Boolean)&&$('source')?.value===code){submit.hidden=false;submit.onclick=()=>{if(submit.hidden||$('source').value!==code)return;submit.hidden=true;finishLab(i)}}
+ }
+ document.body.append(frame)
+}
+window.addEventListener('message',e=>{if(labFrame&&e.source===labFrame.contentWindow&&e.data)labFrame.receive(e.data)})
+function runner(){
+ onmessage=async({data:{lang,code,sets,name}})=>{
+ try{
+ let values=[]
+ if(lang==='SQL'){
+ importScripts('https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-asm.js')
+ let SQL=await initSqlJs();postMessage({loading:true})
+ for(let rows of sets){
+ let db=new SQL.Database(),keys=Object.keys(rows[0])
+ db.run('CREATE TABLE '+name+' ('+keys.join(',')+')')
+ for(let row of rows)db.run('INSERT INTO '+name+' VALUES ('+keys.map(()=>'?').join(',')+')',Object.values(row))
+ let table=db.exec(code).at(-1)?.values||[]
+ values.push(table.length===1&&table[0].length===1?String(table[0][0]):table.slice(0,8).map(r=>r.join(' | ')).join('\n'))
+ db.close()
+ }
+ }else{
+ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
+ importScripts(base+'pyodide.js')
+ let py=await loadPyodide({indexURL:base});postMessage({loading:true})
+ for(let rows of sets){
+ py.globals.set('raw',JSON.stringify(rows));py.globals.set('user_code',code)
+ values.push(py.runPython('import json, io, contextlib\ns = io.StringIO()\nwith contextlib.redirect_stdout(s):\n    exec(user_code, {"rows":json.loads(raw)})\ns.getvalue()[:1000]'))
+ }
+ }
+ postMessage({values})
+ }catch(err){postMessage({error:String(err)})}
+ }
+}
+function finishLab(i){
+ if(L.sec>=7200)return night()
+ const key=i+6,q=pay(key);if(!done.includes(key))done.push(key)
+ progress();panel('REPORT • +'+cash(q.pay)+' • +'+q.xp+' XP',`<h2>✓ ${cases[i][0]}</h2><p>${cases[i][5]}</p><p>ผลจากข้อมูลชุดนี้ <b>${num(cases[i][4](labRows))}</b></p><button onclick="book(${i%2})">รับงานต่อ</button> <button onclick="closePanel()">กลับออฟฟิศ</button>${offerCity()}`)
+}
+
 const catalog=[
 ['meal','ข้าวกล่อง',65,'ลดหิว 65 • ใช้ 2 นาที'],
 ['plant','ต้นไม้ริมหน้าต่าง',350,'ลดหมดไฟเพิ่ม 3 เมื่อพัก'],
 ['rug','พรมลายดาว',550,'ลดเหนื่อยเพิ่ม 5 เมื่อพัก'],
 ['sofa','โซฟาสีมิ้นต์',1000,'ลดหมดไฟเพิ่ม 10 เมื่อนอน'],
 ['bike','สกู๊ตเตอร์',1800,'ไปกลับ 16 นาที • ค่าเดินทาง 30 บาท'],
-['car','รถสปอร์ตไฟฟ้า',4800,'ไปกลับ 8 นาที • ค่าเดินทาง 55 บาท'],
+['car','รถยนต์ไฟฟ้า',4800,'ไปกลับ 8 นาที • ค่าเดินทาง 55 บาท'],
 ['house','บ้านใกล้ออฟฟิศ',9800,'ลดเวลาเดินทางอีกครึ่งหนึ่ง • งดค่าเช่า']]
 let L={day:1,sec:0,cash:500,xp:0,f:0,h:10,b:0,owned:[],equipped:[],history:[],last:-1,streak:0,done:[],count:0,log:[],paused:false},stamp=Date.now(),started=0
-const has=k=>L.equipped.includes(k),level=()=>1+Math.floor(L.xp/200),trip=()=> (has('car')?8:has('bike')?16:30)/(has('house')?2:1),fare=()=>has('car')?55:has('bike')?30:20,cap=v=>Math.min(100,Math.max(0,v)),cash=v=>'฿'+num(v)
+const has=k=>L.equipped.includes(k),level=()=>1+Math.floor(L.xp/200),cap=v=>Math.min(100,Math.max(0,v)),cash=v=>'฿'+num(v)
 function record(note,value){L.cash+=value;L.log.unshift([L.day,note,value,L.cash])}
-function morning(){let rent=has('house')?0:80,cost=rent+fare();record('ค่าเดินทาง',-fare());if(rent)record('ค่าเช่า',-rent);if(L.cash<0)record('ทุนช่วยเหลือค่าอยู่และเดินทาง',-L.cash);L.sec=trip()*60}
+function morning(){dayRoute();let rent=localCost(has('house')?0:80),cost=rent+fare();record('ค่าเดินทาง',-fare());if(rent)record('ค่าเช่า',-rent);if(L.cash<0)record('ทุนช่วยเหลือค่าอยู่และเดินทาง',-L.cash);L.sec=trip()*60}
 try{let data=JSON.parse(localStorage.getItem('rqLife1'));if(data)L=data;else{L.xp=done.length*100;L.done=done;record('ทุนเริ่มต้น',0);morning()}}catch{morning()}
 const looks=[
 ['เชิ้ตออฟฟิศ','#e7efff','#3b4870','#3473bd',0,0],
@@ -240,7 +533,7 @@ if(h===1){P(-5,-1,3,4,hair);P(2,-1,2,4,hair)}
 if(h===3||h===4)P(6,7,3,2,trim)
 if(s>=14){P(-6,2,12,2,trim);for(let i of [-6,-1,4]){P(i,0,2,3,trim);P(i,-1,2,1,white)}P(-1,2,2,2,base)}
 }
-function wardrobe(mode=0){fit={...L.style};pageMode=mode;fashion()}
+function wardrobe(mode=0){if(place!==(mode?"town":"house"))return go(mode?"town":"house",()=>wardrobe(mode));fit={...L.style};pageMode=mode;fashion()}
 function tryLook(i){fit.s=i;fit.h=looks[i][4];fashion()}
 function renderFit(target,model){let prev=g;g=ctx(target);doll(20,47,model);g=prev}
 function wear(){
@@ -250,7 +543,7 @@ L.style={...fit};persist();hud();tone(875);fashion('✓ บันทึกชุ
 function fashion(note=''){
 let [name,,,accent,,cost]=looks[fit.s],price=L.clothes.includes(fit.s)?0:cost
 let swatch=(list,key,label)=>'<div class="swatches">'+label+' '+list.map(([a],i)=>`<button aria-label="${label} ${i+1}" class="${fit[key]===i?'chosen':''}" style="background:${a}" onclick="fit.${key}=${i};fashion()"></button>`).join('')+'</div>'
-let begin=pageMode*8
+let begin=pageMode*8,visibleLooks=looks.map((a,i)=>i).filter(i=>pageMode?i>=8:i<8||L.clothes.includes(i))
 panel('PIXEL STUDIO  /  '+cash(L.cash),`
 <div class="studio"><div><div class="mirror"><canvas width="40" height="52" id="model"></canvas></div>
 <h3>${name}</h3>
@@ -258,10 +551,10 @@ ${swatch(skins,'k','สีผิว')}${swatch(dyes,'d','สีผม')}
 <div class="row betweenHair"><button onclick="fit.h=(fit.h+5)%6;fashion()">‹</button>${['ปัดข้าง','ผมซอย','มวยสูง','บ๊อบ','ยาวตรง','หางม้า'][fit.h]}<button onclick="fit.h=(fit.h+1)%6;fashion()">›</button></div>
 <div class="result">${note||(price?(price>L.cash?'ขาดอีก '+cash(price-L.cash):'ซื้อแล้วเหลือ '+cash(L.cash-price)):'เปลี่ยนได้ฟรี')}</div>
 <button class="gold wide" onclick="wear()" ${price>L.cash?'disabled':''}>${price?'ซื้อและใส่ '+cash(price):'ใส่ชุดนี้'}</button></div>
-<div><div class="row"><button class="${!pageMode?'chosen':''}" onclick="wardrobe(0)">ชุดเริ่มต้น</button><button class="${pageMode?'chosen':''}" onclick="wardrobe(1)">✦ ร้านแฟชั่น</button></div>
+<div><div class="row"><button class="${!pageMode?'chosen':''}" onclick="go('house',()=>wardrobe(0))" >ตู้เสื้อผ้า</button><button class="${pageMode?'chosen':''}" onclick="go('town',()=>wardrobe(1))" >✦ ร้านแฟชั่น</button></div>
 <p class="muted">${pageMode?'ลองได้ทุกชุด หักเงินในเกมเมื่อกดซื้อและใส่':'ชาย 4 แบบ • หญิง 4 แบบ ปรับทรงผมได้ทุกชุด'}</p>
-<div class="rack">${looks.slice(begin,begin+8).map(([name,,,,h,v],n)=>{let i=begin+n;return `<button onclick="tryLook(${i})" class="${fit.s===i?'chosen':''}"><canvas id="outfit${i}" width="40" height="52"></canvas>${name}<br><small>${L.style.s===i?'✓ ใส่อยู่':L.clothes.includes(i)?'มีแล้ว':v?cash(v):i<4?'ชาย':'หญิง'}</small></button>`}).join('')}</div></div></div>`,1)
-renderFit('model',fit);for(let i=begin;i<begin+8;i++)renderFit('outfit'+i,{...fit,s:i,h:looks[i][4]})
+<div class="rack">${visibleLooks.map(i=>{let [name,,,,h,v]=looks[i];return `<button onclick="tryLook(${i})" class="${fit.s===i?'chosen':''}"><canvas id="outfit${i}" width="40" height="52"></canvas>${name}<br><small>${L.style.s===i?'✓ ใส่อยู่':L.clothes.includes(i)?'มีแล้ว':v?cash(v):i<4?'ชาย':'หญิง'}</small></button>`}).join('')}</div></div></div>`,1)
+renderFit('model',fit);for(let i of visibleLooks)renderFit('outfit'+i,{...fit,s:i,h:looks[i][4]})
 }
 
 done=L.done
@@ -269,14 +562,14 @@ done=L.done
 const config={"apiKey": "AIzaSyBlHccBeyo_66sCsXCpSNc0mTCL5k4g0DM", "projectId": "riskquest-jobs-7b31", "authDomain": "riskquest-jobs-7b31.firebaseapp.com", "appId": "1:586334739214:web:e3753956be480246b6555f"}
 let changes=0,sdk,auth,active=null,rev='',pending=false,syncing=null,conflict=false,freeze=false,screen=false,delay,ready=false
 let guest=structuredClone(L)
-const freshState=()=>({day:1,sec:1800,cash:400,xp:0,f:0,h:10,b:0,owned:[],equipped:[],history:[],last:-1,streak:0,done:[],count:0,log:[[1,'ค่าเช่า',-80,400],[1,'ค่าเดินทาง',-20,480],[1,'ทุนเริ่มต้น',0,500]],paused:false,style:{s:1,h:1,d:0,k:0},clothes:[]})
+const freshState=()=>({day:1,sec:2160,cash:420,xp:0,f:0,h:10,b:0,owned:[],equipped:[],history:[],last:-1,streak:0,done:[],count:0,log:[[1,'ค่าเช่า',-80,420],[1,'ค่าเดินทาง',0,500],[1,'ทุนเริ่มต้น',0,500]],paused:false,style:{s:1,h:1,d:0,k:0},clothes:[]})
 function loadState(data){
- L=structuredClone(data);done=L.done;stamp=Date.now();saved=true
- $('save').textContent=done.length+'/6 ภารกิจ';zone=-2;hud()
+ L=structuredClone(data);done=L.done;drafts={};settle();stamp=Date.now();saved=true
+ $('save').textContent=done.length+'/24 ภารกิจ';zone=-2;hud()
 }
 function statusLine(msg){
  $('account').textContent=active?'☁ '+msg:'เข้าสู่ระบบ'
- $('save').textContent=done.length+'/6 ภารกิจ • '+(active?msg:saved?'เซฟแขกในเครื่อง':'เล่นชั่วคราว')
+ $('save').textContent=done.length+'/24 ภารกิจ • '+(active?msg:saved?'เซฟแขกในเครื่อง':'เล่นชั่วคราว')
  if($('syncMessage'))$('syncMessage').textContent=msg+(rev?' • '+new Date(rev).toLocaleString('th-TH'):'')
 }
 function cacheKey(){return 'rqLocal:'+active.uid}
@@ -429,57 +722,36 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&!f
 setInterval(()=>{if(active&&!document.hidden&&!screen&&!freeze&&!conflict){changes++;pending=true;cache();syncNow()}},60000)
 
 function clock(){let v=480+Math.floor(L.sec/10);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
-function hud(){if($('remaining'))$('remaining').textContent=' • เหลือ '+Math.ceil((7200-L.sec)/60)+' นาที';
+function hud(){$('nextCity').textContent=L.move!=null?'พรุ่งนี้ • '+towns[L.move%4]:Math.floor(level()/10)>region()?'★ ย้ายเมืองได้':'LV '+(Math.floor(level()/10)*10+10)+' • '+towns[(Math.floor(level()/10)+1)%4];if($('remaining'))$('remaining').textContent=' • เหลือ '+Math.ceil((7200-L.sec)/60)+' นาที';
 $('money').textContent=cash(L.cash)+'  ›';$('time').textContent='D'+L.day+' · '+clock()+' · '+Math.ceil((7200-L.sec)/60)+' นาที'
-$('stats').innerHTML=['เหนื่อย','หิว','หมดไฟ'].map((s,i)=>{let n=Math.round([L.f,L.h,L.b][i]);return '<div>'+s+' '+n+'<div class="track"><div style="width:'+n+'%;background:'+(n>=75?'#ff798c':[purple,gold,mint][i])+'"></div></div></div>'}).join('')
+$('stats').innerHTML=['เหนื่อย','หิว','หมดไฟ','เครียด'].map((s,i)=>{let n=Math.round([L.f,L.h,L.b,L.stress][i]);return '<div>'+s+' '+n+'<div class="track"><div style="width:'+n+'%;background:'+(n>=75?'#ff798c':[purple,gold,mint,"#fc9db4"][i])+'"></div></div></div>'}).join('')
 $('xp').textContent='LV '+level()+' ★ '+L.xp+' XP';$('bar').style.width=L.xp%200/2+'%'
 }
 function advance(seconds){let n=Math.min(seconds,7200-L.sec);L.sec+=n;L.h=cap(L.h+n/100);L.f=cap(L.f+n/360);hud();if(!active||seconds>5)persist()}
-function tick(){let now=Date.now(),delta=(now-stamp)/1000;stamp=now;if(!screen&&!freeze&&!document.hidden&&L.sec<7200&&delta>0){advance(Math.min(delta,5));if(L.sec>=7200)night()}}
+function tick(){let now=Date.now(),delta=(now-stamp)/1000;stamp=now;if(!journey&&!screen&&!freeze&&!document.hidden&&L.sec<7200&&delta>0){advance(Math.min(delta,5));if(L.sec>=7200)night()}}
 document.addEventListener('visibilitychange',()=>stamp=Date.now())
-function night(){panel('DAY '+L.day+'  /  20:00','<h2>เลิกงานแล้ว กลับบ้านกัน</h2>'+summary()+'<p>งานที่ยังไม่ส่งเริ่มใหม่ได้พรุ่งนี้</p><button class="gold" onclick="sleepDay()">นอนแล้วเริ่มวันใหม่ ▶</button> <button onclick="home()">แต่งบ้าน</button>')}
+function night(){panel('DAY '+L.day+'  /  20:00','<h2>เลิกงานแล้ว กลับบ้านกัน</h2>'+summary()+'<p>งานที่ยังไม่ส่งเริ่มใหม่ได้พรุ่งนี้</p><button class="gold" onclick="sleepDay()">นอนแล้วเริ่มวันใหม่ ▶</button> <button onclick="go(&quot;house&quot;)">กลับบ้าน</button>')}
 function summary(){let rows=L.log.filter(a=>a[0]===L.day),income=rows.reduce((s,a)=>s+Math.max(0,a[2]),0),expense=rows.reduce((s,a)=>s-Math.min(0,a[2]),0)
-return '<div class="card">วันนี้รับ '+cash(income)+'  ·  จ่าย '+cash(expense)+'  ·  สุทธิ '+cash(income-expense)+'<h3>เงินคงเหลือ '+cash(L.cash)+'</h3>พรุ่งนี้เดินทางไปกลับ '+trip()+' นาที • ค่าเดินทาง '+cash(fare())+' • ค่าเช่า '+cash(has('house')?0:80)+'</div>'}
+return '<div class="card">วันนี้รับ '+cash(income)+'  ·  จ่าย '+cash(expense)+'  ·  สุทธิ '+cash(income-expense)+'<h3>เงินคงเหลือ '+cash(L.cash)+'</h3>พรุ่งนี้เดินทางไปกลับ '+trip()+' นาที • ค่าเดินทาง '+cash(fare())+' • ค่าเช่า '+cash(rent())+'</div>'}
 function goalBox(){
-let items=catalog.slice(1).filter(a=>!L.owned.includes(a[0])).concat(looks.map((a,i)=>['look'+i,a[0],a[5]]).filter((a,i)=>a[2]&&!L.clothes.includes(i)))
+let items=catalog.slice(1).concat(routes.filter((a,i)=>i===4||i===6)).filter(a=>!L.owned.includes(a[0])).map(a=>[a[0],a[1],localCost(a[2])]).concat(looks.map((a,i)=>['look'+i,a[0],a[5]]).filter((a,i)=>a[2]&&!L.clothes.includes(i)))
 let pick=items.find(a=>a[0]===L.goal)||items.find(a=>a[0]==='bike')||items[0]
 if(!pick)return '<h3>★ สะสมครบแล้ว</h3>'
-let budget=Math.max(0,L.cash-fare()-(has('house')?0:80))
+let budget=Math.max(0,L.cash-fare()-(rent()))
 return '<div class="card">เป้าหมายการออม <select style="font:inherit" onchange="L.goal=this.value;persist();bank()">'+items.map(a=>'<option value="'+a[0]+'" '+(pick===a?'selected':'')+'>'+a[1]+' '+cash(a[2])+'</option>').join('')+'</select><br><progress style="width:100%;accent-color:#60efd2" value="'+budget+'" max="'+pick[2]+'"></progress><br>หลังเผื่อค่าใช้จ่ายพรุ่งนี้ มี '+cash(budget)+' • '+(budget>=pick[2]?'ซื้อได้แล้ว':'ยังขาด '+cash(pick[2]-budget))+'</div>'}
-function bank(){panel('WALLET  /  DAY '+L.day,`<h2>บัญชีของฉัน</h2>${summary()}${goalBox()}<p>ทุก 200 XP ขึ้น 1 เลเวล ค่าจ้างเพิ่มเลเวลละ 25 บาท งานใหม่มีโบนัส 120 บาท ทำโจทย์เดิมติดกันได้เงินและ XP ลดลง</p><div class="row"><button onclick="home()">บ้านและร้านค้า</button><button onclick="book()">เลือกงาน</button></div><br><div class="scroll"><table><tr><th>วัน</th><th>รายการ</th><th>เข้า / ออก</th><th>คงเหลือ</th></tr>${L.log.map(([d,s,v,b])=>'<tr><td>'+d+'</td><td>'+clean(s)+'</td><td style="color:'+(v<0?'#ff8596':mint)+'">'+(v>0?'+':'')+num(v)+'</td><td>'+num(b)+'</td></tr>').join('')}</table></div>`)}
-function sleepDay(){L.day++;L.h=15;L.f=0;L.b=cap(L.b-30-(has('sofa')?10:0));L.count=0;L.last=-1;L.streak=0;morning();stamp=Date.now();persist();hud();closePanel();zone=-2}
-function bedroom(){let prev=g;g=ctx('room');r(0,0,320,108,has('house')?'#65578c':'#4d4a79');for(let i=0;i<320;i+=12)r(i,0,1,73,'#ffffff13');r(0,70,320,38,'#af7065');for(let i=71;i<108;i+=8)r(0,i,320,1,'#714761')
-for(let i of has('house')?[17,74,244]:[17,244]){box(i,9,50,45,'#ff9788');r(i+2,11,46,19,'#8673c0');for(let k=0;k<6;k++){let h=9+k*7%14;r(i+2+k*8,52-h,7,h,'#403964');r(i+4+k*8,55-h,2,2,gold)}r(i+24,10,2,43,ink);r(i,30,50,2,ink)}
-box(7,60,78,27,'#704361');box(10,55,72,24,white);box(12,56,18,13,'#f5dfc2');box(32,55,50,24,purple)
-if(has('plant'))plant(98,78)
-if(has('rug')){box(103,80,108,24,'#883a65');box(107,83,100,18,'#c04b73');for(let i=115;i<205;i+=20){r(i,88,2,8,gold);r(i-3,91,8,2,gold)}}
-if(has('sofa')){box(114,49,79,30,'#26947f');box(115,63,77,11,mint);for(let i of [112,185])box(i,57,10,22,'#33b293')}
-doll(156,93,L.style)
-if(has('car')||has('bike')){let a=has('car');if(a){box(242,56,37,19,mint);box(246,59,28,14,'#5b6091')}else{box(274,57,4,20,ink);box(266,55,14,4,gold)}
-box(228,70,66,15,a?mint:gold);for(let i of [235,274]){box(i,79,13,13,'#373454');r(i+4,83,5,5,white)}r(287,73,6,4,white)}
-g=prev}
-function home(msg=''){panel('HOME  /  DAY '+L.day+'  ·  '+cash(L.cash),`
-<canvas width="320" height="108" id="room" class="wide"></canvas><div class="result" role="status">${msg}</div>
-<div id="vitals">เหนื่อย ${Math.round(L.f)} · หิว ${Math.round(L.h)} · หมดไฟ ${Math.round(L.b)}</div>
-<div class="row wrap"><button onclick="wardrobe(1)">✦ ร้านแฟชั่น</button><button onclick="breakTime()">พัก 5 นาที</button><button onclick="bed()">เข้านอน</button><button onclick="bank()">บัญชีเงิน</button></div>
-<p class="muted">พักลดเหนื่อย 35 และหมดไฟ 12 • นอนเริ่มวันใหม่ รถและบ้านมีผลกับการเดินทางเช้าวันถัดไป</p>
-${catalog.map(([k,name,price,info],i)=>`<div class="item"><div>${name}<br><small>${info}</small></div><button onclick="buy(${i})" ${!L.owned.includes(k)&&L.cash<price?'disabled':''}>${L.owned.includes(k)?has(k)?'เก็บ':'ใช้':cash(price)}</button></div>`).join('')}
-<button onclick="snack()">อาหารฟรีที่ออฟฟิศ • 6 นาที ลดหิว 50</button>`,1);bedroom()}
-function bed(){panel('END DAY',summary()+'<p>จบวันก่อนเวลาได้ เมื่อนอนจะหายเหนื่อย ความหิวกลับไปที่ 15 และหมดไฟลดลง '+(has('sofa')?40:30)+'</p><button class="gold" onclick="sleepDay()">ยืนยันเข้านอน</button> <button onclick="home()">กลับ</button>')}
+function bank(){panel('WALLET  /  DAY '+L.day,`<h2>บัญชีของฉัน</h2>${summary()}${goalBox()}<p>ทุก 200 XP ขึ้น 1 เลเวล ค่าจ้างเพิ่มเลเวลละ 25 บาท งานใหม่มีโบนัส 120 บาท ตัวคูณค่าจ้างเมืองนี้ ×${wage().toFixed(1)} ทำโจทย์เดิมติดกันได้เงินและ XP ลดลง</p><div class="row"><button onclick="go('town')">ย่านร้านค้า</button><button onclick="book()">เลือกงาน</button></div><br><div class="scroll"><table><tr><th>วัน</th><th>รายการ</th><th>เข้า / ออก</th><th>คงเหลือ</th></tr>${L.log.map(([d,s,v,b])=>'<tr><td>'+d+'</td><td>'+clean(s)+'</td><td style="color:'+(v<0?'#ff8596':mint)+'">'+(v>0?'+':'')+num(v)+'</td><td>'+num(b)+'</td></tr>').join('')}</table></div>`)}
+function sleepDay(){if(Number.isInteger(L.move)){L.region=L.move;delete L.move}L.place='house';L.stress=0;L.day++;L.h=15;L.f=0;L.b=cap(L.b-30-(has('sofa')?10:0));L.count=0;L.last=-1;L.streak=0;morning();settle();stamp=Date.now();persist();hud();closePanel();zone=-2}
+function bed(){panel('END DAY',summary()+'<p>จบวันก่อนเวลาได้ เมื่อนอนจะหายเหนื่อย ความหิวกลับไปที่ 15 และหมดไฟลดลง '+(has('sofa')?40:30)+'</p><button class="gold" onclick="sleepDay()">ยืนยันเข้านอน</button> <button onclick="go(&quot;house&quot;)">กลับ</button>')}
 function affordable(min){if(L.sec+min*60>7200){home('เวลาไม่พอแล้ว ลองเข้านอนเพื่อเริ่มวันใหม่');return false}return true}
-function snack(){if(!affordable(6))return;advance(360);L.h=cap(L.h-50);refresh('กินอาหารเรียบร้อย')}
-function breakTime(){if(!affordable(5))return;advance(300);L.f=cap(L.f-35-(has('rug')?5:0));L.b=cap(L.b-12-(has('plant')?3:0));refresh('พักแล้ว กลับไปทำงานได้เมื่อพร้อม')}
-function refresh(msg){persist();hud();let top=modal.scrollTop;home(msg);modal.scrollTop=top}
-function buy(i){let [k,name,price]=catalog[i],owned=L.owned.includes(k);if(!owned){if(L.cash<price)return;if(i===0&&!affordable(2))return;record(name,-price);if(i)L.owned.push(k)}
-if(!i){advance(120);L.h=cap(L.h-65)}
-else if(has(k))L.equipped=L.equipped.filter(a=>a!==k)
-else{if(k==='car'||k==='bike')L.equipped=L.equipped.filter(a=>a!=='car'&&a!=='bike');L.equipped.push(k)}
-refresh((owned?'เปลี่ยนการใช้งาน ':'ซื้อ ')+name+' แล้ว • คงเหลือ '+cash(L.cash))}
-function quote(k){let rep=L.last===k?L.streak:0,hard=k%3,newJob=!done.includes(k),m=8+hard*3
-return {pay:Math.round((220+hard*100+25*(level()-1)+(newJob?120:0))*Math.max(.4,1-.25*rep)),xp:newJob?100:rep?10:40,m,f:13+hard*6,b:3+hard*3+Math.min(35,rep*10)+Math.max(0,L.count-3)*4}}
-function block(k){return L.sec>=7200?'ถึงเวลาเลิกงาน':L.b>=85?'หมดไฟสูง ลองพักหรือนอนก่อน':L.h>=85?'หิวมาก แวะกินข้าวก่อน':L.f>=85?'เหนื่อยมาก พักก่อนนะ':L.sec+quote(k).m*60>7200?'เวลาที่เหลือไม่พอสำหรับงานนี้':''}
-function pay(k){let q=quote(k);record(jobs[k].name,q.pay);L.xp+=q.xp;L.f=cap(L.f+q.f);L.b=cap(L.b+q.b);L.last===k?L.streak++:L.streak=1;L.last=k;L.count++;advance(Math.max(0,q.m*60-(L.sec-started)));return q}
-function guide(){panel('FIELD GUIDE','<h2>หนึ่งวันของนักวิเคราะห์</h2><p>08:00–20:00 เท่ากับ 120 นาทีจริงในแท็บที่เปิดอยู่ เวลาหยุดเมื่อสลับแท็บหรือปิดเกม ระบบหักเวลาเดินทางไปกลับล่วงหน้าเมื่อเริ่มวัน</p><p>งานใช้เวลาอย่างน้อย 8–14 นาที ถ้าทำเสร็จเร็ว นาฬิกาจะเดินข้ามเฉพาะเวลาส่วนที่เหลือ เมื่อหมดวันงานที่ยังไม่ส่งจะเริ่มใหม่</p><p>ความหิวและความเหนื่อยเพิ่มตามเวลา งานยาก งานซ้ำติดกัน และการทำงานเกิน 4 ชิ้นต่อวันเพิ่มความหมดไฟ ถ้าค่าใดถึง 85 จะรับงานใหม่ไม่ได้ พัก กินข้าว หรือนอนที่เมนูบ้าน</p><p>กดที่ยอดเงินเพื่อดูบัญชี ถ้าเงินไม่พอค่าเช่าและเดินทาง เกมช่วยจ่ายส่วนที่ขาด ค่าแรงและราคาทั้งหมดเป็นเงินสมมติ</p><button onclick="book()">เลือกงาน ▶</button>')}
+
+function snack(){activity(6,0,0,0,'อาหารพร้อมแล้ว',50)}
+function breakTime(){activity(5,35+(has('rug')?5:0),12+(has('plant')?3:0),25,'พักเรียบร้อย')}
+function quote(k){
+ let rep=L.last===k?L.streak:0,hard=k<6?k%3:3+Math.floor((k-6)/2),fresh=!done.includes(k),m=8+Math.min(16,hard*2)
+ return {pay:Math.round((220+hard*100+25*(level()-1)+(fresh?120:0))*Math.max(.4,1-.25*rep)*wage()),xp:rep?20:fresh?k<6?100:200+hard*10:k<6?55:120,m,f:13+hard*3,b:3+hard*2+Math.min(35,rep*10)+Math.max(0,L.count-3)*4}
+}
+function block(k){return L.sec>=7200?'ถึงเวลาเลิกงาน':L.stress>=85?'เครียดมาก ลองพักหรือเล่นกับแมว':L.b>=85?'หมดไฟสูง ลองพักหรือนอนก่อน':L.h>=85?'หิวมาก แวะกินข้าวก่อน':L.f>=85?'เหนื่อยมาก พักก่อนนะ':L.sec+quote(k).m*60>7200?'เวลาที่เหลือไม่พอสำหรับงานนี้':''}
+function pay(k){let q=quote(k);record(k<6?jobs[k].name:cases[k-6][0],q.pay);L.stress=cap(L.stress+(k<6?3:7));L.xp+=q.xp;L.f=cap(L.f+q.f);L.b=cap(L.b+q.b);L.last===k?L.streak++:L.streak=1;L.last=k;L.count++;advance(Math.max(0,q.m*60-(L.sec-started)));return q}
 function variant(k){
 let q={...jobs[k]},n=L.log.length+L.day
 if(!done.includes(k))return q
@@ -493,5 +765,5 @@ if(k===1)q.rows[0][2]=Math.round(q.rows[0][2]*100)/100
 q.rows=q.rows.map(row=>row.map(x=>+x.toFixed(6)))
 let shift=n%q.choices.length;q.choices=q.choices.slice(shift).concat(q.choices.slice(0,shift));q.right=(q.right-shift+q.choices.length)%q.choices.length;return q}
 
-progress();hud();persist();initAuth();setInterval(tick,1000);requestAnimationFrame(frame)
+settle();progress();hud();persist();initAuth();setInterval(tick,1000);requestAnimationFrame(frame)
 </script></html>
