@@ -23,8 +23,15 @@ header{margin-bottom:3px}#life,.item{display:flex;align-items:center;gap:10px;ju
 .rack{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.rack button{padding:6px 1px;font-size:13px}.rack canvas{width:min(100%,88px);margin:auto}.rack small{color:#9ae7df}
 @media(max-width:830px){.studio{grid-template-columns:1fr}.studio>div:first-child{display:grid;grid-template-columns:30% 1fr;column-gap:12px;align-items:center}.mirror{grid-row:span 6}#model{width:100%;max-width:150px}.swatches button{width:21px;height:21px}.swatches,.betweenHair,.studio h3,.studio .result{margin:3px 0}.rack{gap:6px}.rack button,.rack small{font-size:11px}.studio .gold{font-size:14px}.studio .row{justify-content:space-between}#closet{padding:5px;font-size:12px}}
 @media(max-width:560px){#logo{max-width:23%}#journal{font-size:0}#journal:after{content:'ภารกิจ';font-size:12px}#sound svg{width:16px}#xp{font-size:10px}.xp{gap:0}}
+
+#account{color:var(--mint)}.accountBox{max-width:440px;margin:auto;padding:6px 0 18px}
+.accountBox label{display:block;margin:14px 0}.accountBox input{width:100%;margin-top:5px;border-radius:5px;font:16px/1.5 system-ui}
+.accountBox p,.accountBox .row{margin:16px 0}.accountBox small{display:block;margin-top:14px}
+#modal:has(.accountBox){width:min(530px,96vw)}
+@media(max-width:980px){.meter{display:none}header{gap:6px}#account{font-size:13px;padding:7px}}
+@media(max-width:730px){header{height:auto;flex-wrap:wrap;justify-content:space-between}#logo{width:34%;max-width:145px}#account{margin-left:auto}.push{margin-left:0}header:after{content:'';width:100%;order:1;height:0}#closet,#journal,#sound{order:2;flex:auto;padding:4px}#sound{flex:0 0 45px}#account{padding:5px;font-size:12px}#xp{font-size:11px}}
 </style>
-<main><header><canvas id="logo" width="130" height="20" aria-label="Risk Quest"></canvas><div class="push xp mono"><span id="xp"></span><div class="meter"><i id="bar"></i></div></div><button id="closet" onclick="wardrobe()">แต่งตัว</button><button id="journal" onclick="book()">▤ สมุดภารกิจ</button><button id="sound" aria-label="เปิดเสียง" onclick="toggleAudio()"></button></header>
+<main><header><canvas id="logo" width="130" height="20" aria-label="Risk Quest"></canvas><div class="push xp mono"><span id="xp"></span><div class="meter"><i id="bar"></i></div></div><button id="account" onclick="account()">เข้าสู่ระบบ</button><button id="closet" onclick="wardrobe()">แต่งตัว</button><button id="journal" onclick="book()">▤ สมุดภารกิจ</button><button id="sound" aria-label="เปิดเสียง" onclick="toggleAudio()"></button></header>
 <nav id="life"><button aria-label="เวลาและวิธีเล่น" id="time" onclick="guide()"></button><button id="money" onclick="bank()"></button><div id="stats"></div><button onclick="home()">⌂ บ้าน / ร้าน</button><button onclick="guide()">?</button></nav><section id="world"><canvas id="city" width="480" height="216" aria-label="ออฟฟิศ มีโต๊ะ Credit Risk ทางซ้ายและ Quant ทางขวา"></canvas><button class="station" aria-label="Credit Risk" onclick="visit(0)"><canvas width="79" height="8"></canvas></button><button class="station" id="quant" aria-label="Quant" onclick="visit(1)"><canvas width="50" height="8"></canvas></button></section>
 <section id="talk" class="panel"><canvas id="face" width="26" height="26"></canvas><div id="line"><strong>พี่มิน</strong><small>MENTOR</small><div id="speech"></div></div><button class="gold" id="action"></button></section>
 <footer><span id="keys"><kbd>← ↑ ↓ →</kbd> เดิน &nbsp; <kbd>Space</kbd> คุยกับทีม &nbsp; หรือคลิกป้ายเพื่อเริ่มงาน</span><div hidden id="shortcuts"><button onclick="visit(0)">Credit Risk</button><button onclick="visit(1)">Quant</button></div><small id="save"></small></footer></main>
@@ -157,7 +164,7 @@ let ok=[j.rows,...[1,2].map(m=>j.rows.map((a,k)=>a.map((v,l)=>v+(l+k*m+1)*.013*m
 $('status').textContent=ok?'✓ ได้ '+format(v)+' แล้ว ลองแปลผลให้ทีมฟัง':('ใช้สูตรที่อ้างอิงเซลล์ให้ได้ผลถูกต้องแม้เปลี่ยนข้อมูล • '+j.tip);if(ok)reveal();else tone(190)}catch(e){$('status').textContent=e.message}}
 function stress(){let p=+$('pd').value,l=+$('lg').value,v=p*l*1000;$('pdLabel').textContent=p+'%';$('lgLabel').textContent=l+'%';$('loss').style.width=v/10000+'%';$('loss').style.background=v>250000?'#fa8199':mint;$('amount').textContent='EL = '+num(v)+' บาท';$('feedback').textContent='';if(p===(j.goal||[5,60])[0]&&l===(j.goal||[5,60])[1])reveal();else $('decision').hidden=true}
 function answer(i){if(i!==j.right){tone(170);$('feedback').textContent='ลองใหม่ได้ • '+['หาก DTI น้อยกว่าหรือเท่ากับ 40% ให้ส่งต่อ','ลองคูณ EL ต่อบัญชีด้วยจำนวนบัญชี','นำ EL ล่าสุดลบงบ 250,000 บาท','ใช้ราคาปลายงวดเป็นฐานใหม่ ทิศทางราคาเป็นขาลง','เทียบ SD ของ B กับ 1.15% ของ A','ใช้ค่าเฉลี่ยชุดทดสอบลบ 0.25 จุดเปอร์เซ็นต์'][id];$('feedback').scrollIntoView({block:'nearest'});return}
-if(L.sec>=7200){night();return}let reward=pay(id);let fresh=!done.includes(id);if(fresh){done.push(id);try{localStorage.setItem(key,JSON.stringify(done))}catch{saved=false}progress()}
+if(L.sec>=7200){night();return}let reward=pay(id);let fresh=!done.includes(id);if(fresh){done.push(id);if(!active)try{localStorage.setItem(key,JSON.stringify(done))}catch{saved=false}progress()}
 let t=+(id>=3),n=next(t),other=next(1-t)
 panel('★  '+(fresh?'+100 XP':'REPLAY')+'   /   '+done.length+' OF 6',`<h2>${fresh&&done.length===6?'🏆 จบการฝึกทั้งสองสายแล้ว!':n<0?'★ ผ่านงานทีม '+teams[t]+' แล้ว!':'ส่งรายงานสำเร็จ!'}</h2><h3>${j.name}</h3><p class="code">${j.formula||'10,000,000 × '+pct(j.rows[1][1])+' × '+pct(j.rows[1][2])}</p><p>${j.why}</p><div class="card"><h3>โจทย์ต่อยอด • ลองทำเองใน Excel</h3><p>${j.extra}</p><button onclick="csv(id,j)">↓ ดาวน์โหลด CSV</button></div><div class="row wrap"><button onclick="closePanel()">กลับออฟฟิศ</button><button onclick="start(id)">ลองอีกครั้ง</button><button class="gold" onclick="${n>=0?'start('+n+')':other>=0?'start('+other+')':'book()'}">${n>=0?'ภารกิจถัดไป':other>=0?'ลองทีม '+teams[1-t]:'ดูโจทย์ทั้งหมด'} ▶</button></div>`,t);setTimeout(()=>tone(760),120);setTimeout(()=>tone(990),240)}
 const catalog=[
@@ -258,15 +265,176 @@ renderFit('model',fit);for(let i=begin;i<begin+8;i++)renderFit('outfit'+i,{...fi
 }
 
 done=L.done
-function persist(){try{localStorage.setItem('rqLife1',JSON.stringify(L));saved=true}catch{saved=false}}
+// Guest saves never share storage with a signed-in account.
+const config={"projectId":"riskquest-jobs-7b31","apiKey":""}
+let changes=0,sdk,auth,active=null,rev='',pending=false,syncing=null,conflict=false,freeze=false,screen=false,delay,ready=false
+let guest=structuredClone(L)
+const freshState=()=>({day:1,sec:1800,cash:400,xp:0,f:0,h:10,b:0,owned:[],equipped:[],history:[],last:-1,streak:0,done:[],count:0,log:[[1,'ค่าเช่า',-80,400],[1,'ค่าเดินทาง',-20,480],[1,'ทุนเริ่มต้น',0,500]],paused:false,style:{s:1,h:1,d:0,k:0},clothes:[]})
+function loadState(data){
+ L=structuredClone(data);done=L.done;stamp=Date.now();saved=true
+ $('save').textContent=done.length+'/6 ภารกิจ';zone=-2;hud()
+}
+function statusLine(msg){
+ $('account').textContent=active?'☁ '+msg:'เข้าสู่ระบบ'
+ $('save').textContent=done.length+'/6 ภารกิจ • '+(active?msg:saved?'เซฟแขกในเครื่อง':'เล่นชั่วคราว')
+ if($('syncMessage'))$('syncMessage').textContent=msg+(rev?' • '+new Date(rev).toLocaleString('th-TH'):'')
+}
+function cacheKey(){return 'rqLocal:'+active.uid}
+function cache(){
+ try{localStorage.setItem(cacheKey(),JSON.stringify({rev,pending,game:L}));saved=true}catch{saved=false}
+}
+function persist(){
+ if(freeze)return
+ if(!active){try{localStorage.setItem('rqLife1',JSON.stringify(L));saved=true}catch{saved=false};return}
+ changes++;pending=true;cache()
+ if(!delay&&!conflict)delay=setTimeout(()=>{delay=null;syncNow()},800)
+}
+function accountPanel(label,html,locked=false){
+ screen=true;freeze=locked
+ panel('PLAYER  /  '+label,'<div class="accountBox">'+html+'</div>',1)
+ modal.querySelector('.between button').hidden=locked
+}
+function dismiss(){
+ freeze=false;screen=false;modal.querySelector('.between button').hidden=false;closePanel()
+}
+modal.addEventListener('cancel',e=>{if(freeze)e.preventDefault()})
+modal.addEventListener('close',()=>{screen=false;stamp=Date.now()})
+function errorText(e){
+ return ({
+ 'auth/email-already-in-use':'มีบัญชีนี้แล้ว ลองเข้าสู่ระบบหรือขอลิงก์ตั้งรหัสผ่านใหม่',
+ 'auth/invalid-email':'ตรวจอีเมลอีกครั้ง',
+ 'auth/weak-password':'กรุณาตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร',
+ 'auth/too-many-requests':'ลองหลายครั้งเกินไป กรุณารอสักครู่',
+ 'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+ 'auth/invalid-login-credentials':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+ 'auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+ 'auth/user-not-found':'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+ 'auth/network-request-failed':'ติดต่อระบบสมาชิกไม่ได้ ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'
+ })[e.code]||'เชื่อมต่อไม่สำเร็จ กรุณาลองอีกครั้ง'
+}
+const clean=s=>String(s).replace(/[&<>"']/g,a=>'&#'+a.charCodeAt(0)+';')
+function account(mode=0){
+ if(active)return dashboard()
+ if(!ready)return accountPanel('CONNECT','<h2>ระบบสมาชิก</h2><p>ยังเชื่อมต่อ Firebase ไม่ได้ เล่นแบบแขกต่อได้โดยไม่เสียเซฟ</p><button onclick="location.reload()">เชื่อมต่ออีกครั้ง</button>')
+ const title=['เข้าสู่ระบบ','สมัครสมาชิก','ตั้งรหัสผ่านใหม่'][mode]
+ accountPanel('RISK QUEST',`<h2>${title}</h2><p class="muted">ใช้บัญชีเดียวกันบนมือถือและคอมพิวเตอร์เพื่อเล่นต่อจากเซฟล่าสุด</p>
+ <form id="authForm"><label>อีเมล<input id="email" type="email" required autocomplete="email" placeholder="player@example.com"></label>
+ ${mode===2?'':'<label>รหัสผ่าน<input id="password" type="password" required minlength="8" maxlength="150" autocomplete="'+(mode?'new-password':'current-password')+'" placeholder="อย่างน้อย 8 ตัวอักษร"></label>'}
+ ${mode===1?'<label>ยืนยันรหัสผ่าน<input id="repeat" type="password" required autocomplete="new-password"></label>':''}
+ <div id="authError" class="result" role="alert"></div><button class="gold wide" id="submitAuth">${mode===2?'ส่งลิงก์ทางอีเมล':title}</button></form>
+ <div class="row wrap"><button onclick="account(${mode?0:1})">${mode?'กลับไปเข้าสู่ระบบ':'สมัครสมาชิก'}</button>${mode?'':'<button onclick="account(2)">ลืมรหัสผ่าน</button>'}</div>
+ <small>เกมใช้ Firebase จัดการบัญชีและเก็บข้อมูลการเล่นแยกตามผู้ใช้ ออกจากระบบเมื่อใช้เครื่องร่วมกัน เซฟแขกจะยังอยู่ในเครื่องนี้</small>`)
+ $('authForm').onsubmit=async e=>{
+  e.preventDefault()
+  let email=$('email').value.trim(),pwd=$('password')?.value,err=$('authError'),submit=$('submitAuth')
+  if(mode===1&&pwd!==$('repeat').value){err.textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน';return}
+  submit.disabled=true;err.textContent='กำลังเชื่อมต่อ…'
+  try{
+   if(mode===2){await sdk.sendPasswordResetEmail(auth,email);err.textContent='หากมีบัญชีนี้ โปรดตรวจอีเมลและโฟลเดอร์สแปม';return}
+   let cred=await (mode?sdk.createUserWithEmailAndPassword:sdk.signInWithEmailAndPassword)(auth,email,pwd)
+   await connect(cred.user)
+  }catch(ex){err.textContent=errorText(ex)}finally{submit.disabled=false}
+ }
+}
+function snapshot(g){return 'วันที่ '+Number(g.day)+' • '+Number(g.xp)+' XP • '+cash(Number(g.cash))}
+async function cloudDoc(user,game,version){
+ let path='https://firestore.googleapis.com/v1/projects/'+config.projectId+'/databases/(default)/documents/players/'+encodeURIComponent(user.uid)
+ let options={headers:{Authorization:'Bearer '+await user.getIdToken()},cache:'no-store',signal:AbortSignal.timeout(15000)}
+ if(game){
+  path+='?'+(version?'currentDocument.updateTime='+encodeURIComponent(version):'currentDocument.exists=false')
+  options.method='PATCH';options.headers['Content-Type']='application/json'
+  options.body=JSON.stringify({fields:{game:{stringValue:JSON.stringify(game)},version:{integerValue:'1'}}})
+ }
+ let res=await fetch(path,options),data=await res.json()
+ if(!game&&res.status===404&&data.error?.status==='NOT_FOUND')return null
+ if(!res.ok)throw Error(['FAILED_PRECONDITION','ALREADY_EXISTS','ABORTED'].includes(data.error?.status)?'conflict':'offline')
+ let state=JSON.parse(data.fields.game.stringValue)
+ if(!Array.isArray(state.log)||state.log.some(t=>!Array.isArray(t)||!Number.isInteger(t[0])||typeof t[1]!=='string'||!Number.isFinite(t[2])||!Number.isFinite(t[3])))throw Error('invalid')
+ if(data.fields.version.integerValue!=='1'||!Array.isArray(state.done)||!state.style||!Number.isFinite(state.cash))throw Error('invalid')
+ return {rev:data.updateTime,game:state}
+}
+function showConflict(remote,local){
+ conflict=true;statusLine('เลือกเซฟ')
+ accountPanel('SAVE CONFLICT',`<h2>มีเซฟจากอีกเครื่อง</h2><p>เลือกความคืบหน้าที่จะใช้ต่อ การเลือกเซฟในเครื่องจะเปลี่ยนเซฟออนไลน์</p><div class="card">ออนไลน์ • ${snapshot(remote.game)}<br><small>${new Date(remote.rev).toLocaleString('th-TH')}</small></div><button class="gold" id="useRemote">โหลดเซฟออนไลน์</button><div class="card">ในเครื่อง • ${snapshot(local)}</div><button id="useLocal">ใช้เซฟในเครื่องแทน</button>`,true)
+ $('useRemote').onclick=()=>activate(remote.game,remote.rev,false)
+ $('useLocal').onclick=()=>activate(local,remote.rev,true)
+}
+function activate(data,version,dirty){
+ clearTimeout(delay);delay=null;conflict=false;rev=version;pending=dirty
+ loadState(data);cache();dismiss();statusLine(dirty?'รอซิงก์':'ซิงก์แล้ว')
+ if(dirty)syncNow()
+}
+async function connect(user){
+ if(!active)guest=structuredClone(L)
+ active=user
+ accountPanel('SYNC','<h2>กำลังโหลดเซฟออนไลน์…</h2>',true)
+ try{
+  let doc=await cloudDoc(user),backup
+  try{backup=JSON.parse(localStorage.getItem(cacheKey()))}catch{}
+  if(backup?.pending){
+   if(doc&&backup.rev!==doc.rev)return showConflict(doc,backup.game)
+   return activate(backup.game,backup.rev,true)
+  }
+  if(doc)return activate(doc.game,doc.rev,false)
+  accountPanel('NEW PLAYER',`<h2>เลือกเซฟแรกของบัญชี</h2><p>ยังไม่มีเซฟออนไลน์ ต้องการเล่นต่อจากเซฟแขกเครื่องนี้ไหม?</p><div class="card">${snapshot(guest)}</div><button class="gold" onclick="activate(guest,'',true)">นำเซฟแขกขึ้นออนไลน์</button> <button onclick="activate(freshState(),'',true)">เริ่มเกมใหม่</button><p class="muted">ทั้งสองตัวเลือกจะเก็บเซฟแขกเดิมแยกไว้</p><button onclick="leaveAccount()">ออกจากระบบ</button>`,true)
+ }catch{
+  accountPanel('OFFLINE','<h2>ยังโหลดเซฟไม่ได้</h2><p>หยุดซิงก์เพื่อป้องกันการเขียนทับ</p><button onclick="connect(active)">ลองใหม่</button> <button onclick="leaveAccount()">กลับไปเล่นแบบแขก</button>',true)
+ }
+}
+async function syncNow(){
+ if(syncing)return syncing
+ if(!active||freeze||conflict||!pending)return
+ let user=active,writing=changes,copy=structuredClone(L)
+ copy.log=copy.log.slice(0,1200)
+ statusLine('กำลังซิงก์')
+ syncing=(async()=>{
+ try{
+  let doc=await cloudDoc(user,copy,rev)
+  rev=doc.rev;pending=changes!==writing
+  if(pending&&!delay)delay=setTimeout(()=>{delay=null;syncNow()},1200);cache();statusLine(pending?'รอซิงก์':'ซิงก์แล้ว')
+ }catch(e){
+  statusLine('รอซิงก์')
+  if(e.message==='conflict'){
+   conflict=true;statusLine('เลือกเซฟ')
+   if(screen||!modal.open)await connect(user)
+  }
+ }finally{syncing=null}
+ })()
+ return syncing
+}
+function dashboard(){
+ if(conflict)return connect(active)
+ accountPanel('CLOUD SAVE',`<h2>บัญชีของฉัน</h2><p style="overflow-wrap:anywhere">${clean(active.email)}</p><div class="card">${snapshot(L)}<br><span id="syncMessage" class="accent">${pending?'รอซิงก์':'ซิงก์แล้ว'} • ${rev?new Date(rev).toLocaleString('th-TH'):'เซฟใหม่'}</span></div>
+ <button class="gold" onclick="pending=true;syncNow()">บันทึกตอนนี้</button> <button onclick="leaveAccount()">ออกจากระบบ</button>
+ <p class="muted">บันทึกหลังส่งงานและซื้อของ รวมถึงทุก 60 วินาทีขณะเล่น ก่อนเปลี่ยนเครื่องให้กดบันทึกและรอจนขึ้น “ซิงก์แล้ว” จากนั้นเข้าสู่ระบบหรือโหลดหน้าเกมอีกเครื่องใหม่ งานที่ยังไม่ได้ส่งจะเริ่มใหม่</p>`)
+}
+async function leaveAccount(){
+ if(!freeze){await syncNow();if(pending||conflict){if($('syncMessage'))$('syncMessage').textContent='ยังออกไม่ได้ กรุณาซิงก์ให้เสร็จก่อน';return}}
+ if(!freeze&&!pending)try{localStorage.removeItem(cacheKey())}catch{};await sdk.signOut(auth);clearTimeout(delay);delay=null;active=null;pending=false;conflict=false;rev=''
+ loadState(guest);dismiss();statusLine('')
+}
+async function initAuth(){
+ if(!config.apiKey)return
+ try{
+ const base='https://www.gstatic.com/firebasejs/11.10.0/'
+ const [app,lib]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')])
+ sdk=lib;auth=lib.initializeAuth(app.initializeApp(config),{persistence:lib.browserSessionPersistence})
+ await auth.authStateReady();ready=true
+ if(auth.currentUser)await connect(auth.currentUser)
+ }catch{ready=false}
+}
+window.addEventListener('online',()=>syncNow())
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&!freeze){changes++;pending=true;cache();syncNow()}})
+setInterval(()=>{if(active&&!document.hidden&&!screen&&!freeze&&!conflict){changes++;pending=true;cache();syncNow()}},60000)
+
 function clock(){let v=480+Math.floor(L.sec/10);return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
 function hud(){if($('remaining'))$('remaining').textContent=' • เหลือ '+Math.ceil((7200-L.sec)/60)+' นาที';
 $('money').textContent=cash(L.cash)+'  ›';$('time').textContent='D'+L.day+' · '+clock()+' · '+Math.ceil((7200-L.sec)/60)+' นาที'
 $('stats').innerHTML=['เหนื่อย','หิว','หมดไฟ'].map((s,i)=>{let n=Math.round([L.f,L.h,L.b][i]);return '<div>'+s+' '+n+'<div class="track"><div style="width:'+n+'%;background:'+(n>=75?'#ff798c':[purple,gold,mint][i])+'"></div></div></div>'}).join('')
 $('xp').textContent='LV '+level()+' ★ '+L.xp+' XP';$('bar').style.width=L.xp%200/2+'%'
 }
-function advance(seconds){let n=Math.min(seconds,7200-L.sec);L.sec+=n;L.h=cap(L.h+n/100);L.f=cap(L.f+n/360);hud();persist()}
-function tick(){let now=Date.now(),delta=(now-stamp)/1000;stamp=now;if(!document.hidden&&L.sec<7200&&delta>0){advance(Math.min(delta,5));if(L.sec>=7200)night()}}
+function advance(seconds){let n=Math.min(seconds,7200-L.sec);L.sec+=n;L.h=cap(L.h+n/100);L.f=cap(L.f+n/360);hud();if(!active||seconds>5)persist()}
+function tick(){let now=Date.now(),delta=(now-stamp)/1000;stamp=now;if(!screen&&!freeze&&!document.hidden&&L.sec<7200&&delta>0){advance(Math.min(delta,5));if(L.sec>=7200)night()}}
 document.addEventListener('visibilitychange',()=>stamp=Date.now())
 function night(){panel('DAY '+L.day+'  /  20:00','<h2>เลิกงานแล้ว กลับบ้านกัน</h2>'+summary()+'<p>งานที่ยังไม่ส่งเริ่มใหม่ได้พรุ่งนี้</p><button class="gold" onclick="sleepDay()">นอนแล้วเริ่มวันใหม่ ▶</button> <button onclick="home()">แต่งบ้าน</button>')}
 function summary(){let rows=L.log.filter(a=>a[0]===L.day),income=rows.reduce((s,a)=>s+Math.max(0,a[2]),0),expense=rows.reduce((s,a)=>s-Math.min(0,a[2]),0)
@@ -277,7 +445,7 @@ let pick=items.find(a=>a[0]===L.goal)||items.find(a=>a[0]==='bike')||items[0]
 if(!pick)return '<h3>★ สะสมครบแล้ว</h3>'
 let budget=Math.max(0,L.cash-fare()-(has('house')?0:80))
 return '<div class="card">เป้าหมายการออม <select style="font:inherit" onchange="L.goal=this.value;persist();bank()">'+items.map(a=>'<option value="'+a[0]+'" '+(pick===a?'selected':'')+'>'+a[1]+' '+cash(a[2])+'</option>').join('')+'</select><br><progress style="width:100%;accent-color:#60efd2" value="'+budget+'" max="'+pick[2]+'"></progress><br>หลังเผื่อค่าใช้จ่ายพรุ่งนี้ มี '+cash(budget)+' • '+(budget>=pick[2]?'ซื้อได้แล้ว':'ยังขาด '+cash(pick[2]-budget))+'</div>'}
-function bank(){panel('WALLET  /  DAY '+L.day,`<h2>บัญชีของฉัน</h2>${summary()}${goalBox()}<p>ทุก 200 XP ขึ้น 1 เลเวล ค่าจ้างเพิ่มเลเวลละ 25 บาท งานใหม่มีโบนัส 120 บาท ทำโจทย์เดิมติดกันได้เงินและ XP ลดลง</p><div class="row"><button onclick="home()">บ้านและร้านค้า</button><button onclick="book()">เลือกงาน</button></div><br><div class="scroll"><table><tr><th>วัน</th><th>รายการ</th><th>เข้า / ออก</th><th>คงเหลือ</th></tr>${L.log.map(([d,s,v,b])=>'<tr><td>'+d+'</td><td>'+s+'</td><td style="color:'+(v<0?'#ff8596':mint)+'">'+(v>0?'+':'')+num(v)+'</td><td>'+num(b)+'</td></tr>').join('')}</table></div>`)}
+function bank(){panel('WALLET  /  DAY '+L.day,`<h2>บัญชีของฉัน</h2>${summary()}${goalBox()}<p>ทุก 200 XP ขึ้น 1 เลเวล ค่าจ้างเพิ่มเลเวลละ 25 บาท งานใหม่มีโบนัส 120 บาท ทำโจทย์เดิมติดกันได้เงินและ XP ลดลง</p><div class="row"><button onclick="home()">บ้านและร้านค้า</button><button onclick="book()">เลือกงาน</button></div><br><div class="scroll"><table><tr><th>วัน</th><th>รายการ</th><th>เข้า / ออก</th><th>คงเหลือ</th></tr>${L.log.map(([d,s,v,b])=>'<tr><td>'+d+'</td><td>'+clean(s)+'</td><td style="color:'+(v<0?'#ff8596':mint)+'">'+(v>0?'+':'')+num(v)+'</td><td>'+num(b)+'</td></tr>').join('')}</table></div>`)}
 function sleepDay(){L.day++;L.h=15;L.f=0;L.b=cap(L.b-30-(has('sofa')?10:0));L.count=0;L.last=-1;L.streak=0;morning();stamp=Date.now();persist();hud();closePanel();zone=-2}
 function bedroom(){let prev=g;g=ctx('room');r(0,0,320,108,has('house')?'#65578c':'#4d4a79');for(let i=0;i<320;i+=12)r(i,0,1,73,'#ffffff13');r(0,70,320,38,'#af7065');for(let i=71;i<108;i+=8)r(0,i,320,1,'#714761')
 for(let i of has('house')?[17,74,244]:[17,244]){box(i,9,50,45,'#ff9788');r(i+2,11,46,19,'#8673c0');for(let k=0;k<6;k++){let h=9+k*7%14;r(i+2+k*8,52-h,7,h,'#403964');r(i+4+k*8,55-h,2,2,gold)}r(i+24,10,2,43,ink);r(i,30,50,2,ink)}
@@ -324,5 +492,5 @@ if(k===1)q.rows[0][2]=Math.round(q.rows[0][2]*100)/100
 q.rows=q.rows.map(row=>row.map(x=>+x.toFixed(6)))
 let shift=n%q.choices.length;q.choices=q.choices.slice(shift).concat(q.choices.slice(0,shift));q.right=(q.right-shift+q.choices.length)%q.choices.length;return q}
 
-progress();hud();persist();setInterval(tick,1000);requestAnimationFrame(frame)
+progress();hud();persist();initAuth();setInterval(tick,1000);requestAnimationFrame(frame)
 </script></html>
