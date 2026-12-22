@@ -164,7 +164,7 @@ let ok=[j.rows,...[1,2].map(m=>j.rows.map((a,k)=>a.map((v,l)=>v+(l+k*m+1)*.013*m
 $('status').textContent=ok?'✓ ได้ '+format(v)+' แล้ว ลองแปลผลให้ทีมฟัง':('ใช้สูตรที่อ้างอิงเซลล์ให้ได้ผลถูกต้องแม้เปลี่ยนข้อมูล • '+j.tip);if(ok)reveal();else tone(190)}catch(e){$('status').textContent=e.message}}
 function stress(){let p=+$('pd').value,l=+$('lg').value,v=p*l*1000;$('pdLabel').textContent=p+'%';$('lgLabel').textContent=l+'%';$('loss').style.width=v/10000+'%';$('loss').style.background=v>250000?'#fa8199':mint;$('amount').textContent='EL = '+num(v)+' บาท';$('feedback').textContent='';if(p===(j.goal||[5,60])[0]&&l===(j.goal||[5,60])[1])reveal();else $('decision').hidden=true}
 function answer(i){if(i!==j.right){tone(170);$('feedback').textContent='ลองใหม่ได้ • '+['หาก DTI น้อยกว่าหรือเท่ากับ 40% ให้ส่งต่อ','ลองคูณ EL ต่อบัญชีด้วยจำนวนบัญชี','นำ EL ล่าสุดลบงบ 250,000 บาท','ใช้ราคาปลายงวดเป็นฐานใหม่ ทิศทางราคาเป็นขาลง','เทียบ SD ของ B กับ 1.15% ของ A','ใช้ค่าเฉลี่ยชุดทดสอบลบ 0.25 จุดเปอร์เซ็นต์'][id];$('feedback').scrollIntoView({block:'nearest'});return}
-if(L.sec>=7200){night();return}let reward=pay(id);let fresh=!done.includes(id);if(fresh){done.push(id);if(!active)try{localStorage.setItem(key,JSON.stringify(done))}catch{saved=false}progress()}
+if(L.sec>=7200){night();return}let reward=pay(id);let fresh=!done.includes(id);if(fresh){done.push(id);if(!active)try{localStorage.setItem(key,JSON.stringify(done))}catch{saved=false}progress()}else persist()
 let t=+(id>=3),n=next(t),other=next(1-t)
 panel('★  '+(fresh?'+100 XP':'REPLAY')+'   /   '+done.length+' OF 6',`<h2>${fresh&&done.length===6?'🏆 จบการฝึกทั้งสองสายแล้ว!':n<0?'★ ผ่านงานทีม '+teams[t]+' แล้ว!':'ส่งรายงานสำเร็จ!'}</h2><h3>${j.name}</h3><p class="code">${j.formula||'10,000,000 × '+pct(j.rows[1][1])+' × '+pct(j.rows[1][2])}</p><p>${j.why}</p><div class="card"><h3>โจทย์ต่อยอด • ลองทำเองใน Excel</h3><p>${j.extra}</p><button onclick="csv(id,j)">↓ ดาวน์โหลด CSV</button></div><div class="row wrap"><button onclick="closePanel()">กลับออฟฟิศ</button><button onclick="start(id)">ลองอีกครั้ง</button><button class="gold" onclick="${n>=0?'start('+n+')':other>=0?'start('+other+')':'book()'}">${n>=0?'ภารกิจถัดไป':other>=0?'ลองทีม '+teams[1-t]:'ดูโจทย์ทั้งหมด'} ▶</button></div>`,t);setTimeout(()=>tone(760),120);setTimeout(()=>tone(990),240)}
 const catalog=[
@@ -266,7 +266,7 @@ renderFit('model',fit);for(let i=begin;i<begin+8;i++)renderFit('outfit'+i,{...fi
 
 done=L.done
 // Guest saves never share storage with a signed-in account.
-const config={"projectId":"riskquest-jobs-7b31","apiKey":""}
+const config={"apiKey": "AIzaSyBlHccBeyo_66sCsXCpSNc0mTCL5k4g0DM", "projectId": "riskquest-jobs-7b31", "authDomain": "riskquest-jobs-7b31.firebaseapp.com", "appId": "1:586334739214:web:e3753956be480246b6555f"}
 let changes=0,sdk,auth,active=null,rev='',pending=false,syncing=null,conflict=false,freeze=false,screen=false,delay,ready=false
 let guest=structuredClone(L)
 const freshState=()=>({day:1,sec:1800,cash:400,xp:0,f:0,h:10,b:0,owned:[],equipped:[],history:[],last:-1,streak:0,done:[],count:0,log:[[1,'ค่าเช่า',-80,400],[1,'ค่าเดินทาง',-20,480],[1,'ทุนเริ่มต้น',0,500]],paused:false,style:{s:1,h:1,d:0,k:0},clothes:[]})
@@ -287,6 +287,7 @@ function persist(){
  if(freeze)return
  if(!active){try{localStorage.setItem('rqLife1',JSON.stringify(L));saved=true}catch{saved=false};return}
  changes++;pending=true;cache()
+ if(!conflict)statusLine('รอซิงก์')
  if(!delay&&!conflict)delay=setTimeout(()=>{delay=null;syncNow()},800)
 }
 function accountPanel(label,html,locked=false){
@@ -410,7 +411,7 @@ function dashboard(){
 }
 async function leaveAccount(){
  if(!freeze){await syncNow();if(pending||conflict){if($('syncMessage'))$('syncMessage').textContent='ยังออกไม่ได้ กรุณาซิงก์ให้เสร็จก่อน';return}}
- if(!freeze&&!pending)try{localStorage.removeItem(cacheKey())}catch{};await sdk.signOut(auth);clearTimeout(delay);delay=null;active=null;pending=false;conflict=false;rev=''
+ if(!freeze&&!pending)try{localStorage.removeItem(cacheKey())}catch{};freeze=true;await sdk.signOut(auth);clearTimeout(delay);delay=null;active=null;pending=false;conflict=false;rev=''
  loadState(guest);dismiss();statusLine('')
 }
 async function initAuth(){
